@@ -13,7 +13,7 @@ jQuery(document).ready(function ($) {
             target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
             if (target.length) {
                 $('html,body').animate({
-                    scrollTop: (target.offset().top - 40)
+                    scrollTop: (target.offset().top - 70)
                 }, 1000);
                 if ($('.navbar-toggle').css('display') != 'none') {
                     $(this).parents('.container').find(".navbar-toggle").trigger("click");
@@ -107,7 +107,18 @@ jQuery(document).ready(function ($) {
             "<i class='lnr lnr-chevron-left'></i>",
             "<i class='lnr lnr-chevron-right'></i>"
         ],
-        autoplayHoverPause: true
+        autoplayHoverPause: true,
+        responsive: {
+            0: {
+                items: 1
+            },
+            600: {
+                items: 2
+            },
+            1000: {
+                items: 4
+            }
+        }
 
     });
 
@@ -129,18 +140,18 @@ jQuery(document).ready(function ($) {
 
 
 
-//	$('.chart').easyPieChart({
-//		animate: 2000,
-//           scaleColor: false,
-//            lineWidth: 10,
-//            lineCap: 'square',
-//            size: 130,
-//            trackColor: false,
-//           barColor: '#498af3',
-//            onStep: function (from, to, percent) {
-//                $(this.el).find('.percent').text(Math.round(percent));
-//            }
-//	});
+    //	$('.chart').easyPieChart({
+    //		animate: 2000,
+    //           scaleColor: false,
+    //            lineWidth: 10,
+    //            lineCap: 'square',
+    //            size: 130,
+    //            trackColor: false,
+    //           barColor: '#498af3',
+    //            onStep: function (from, to, percent) {
+    //                $(this.el).find('.percent').text(Math.round(percent));
+    //            }
+    //	});
 
 
 
@@ -152,7 +163,7 @@ jQuery(document).ready(function ($) {
 
 
 
-// main-menu-scroll
+    // main-menu-scroll
 
     jQuery(window).scroll(function () {
         var top = jQuery(document).scrollTop();
@@ -166,7 +177,7 @@ jQuery(document).ready(function ($) {
         }
     });
 
-// scroll Up
+    // scroll Up
 
     $(window).scroll(function () {
         if ($(this).scrollTop() > 600) {
@@ -176,13 +187,13 @@ jQuery(document).ready(function ($) {
         }
     });
     $('.scrollup').click(function () {
-        $("html, body").animate({scrollTop: 0}, 1000);
+        $("html, body").animate({ scrollTop: 0 }, 1000);
         return false;
     });
 
 
 
-//    $('#menu').slicknav();
+    //    $('#menu').slicknav();
 
     $('#mixcontent').mixItUp({
         animation: {
@@ -211,8 +222,8 @@ $(document).on("scroll", function () {
     }
 });
 
-$(document).on('click','.navbar-collapse.in',function(e) {
-    if( $(e.target).is('a') ) {
+$(document).on('click', '.navbar-collapse.in', function (e) {
+    if ($(e.target).is('a')) {
         $(this).collapse('hide');
     }
 });

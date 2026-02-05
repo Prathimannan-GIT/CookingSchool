@@ -176,6 +176,31 @@
             text-align: center;
         }
 
+        .mobile-toggle {
+            display: none;
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .sidebar-brand-name {
+            color: white !important;
+            font-size: 24px !important;
+            font-weight: 700 !important;
+            font-family: 'Roboto', sans-serif !important;
+            white-space: nowrap !important;
+            cursor: pointer;
+        }
+
+        .dark-theme .sidebar-brand-name {
+            color: var(--primary-teal) !important;
+        }
+
         /* Main Content */
         .main-content {
             margin-left: 250px;
@@ -198,21 +223,41 @@
             font-size: 24px;
             font-weight: 600;
             color: var(--primary-teal);
+            flex-grow: 1;
+            text-align: center;
         }
 
         .header-actions {
             display: flex;
             gap: 10px;
+            align-items: center;
+        }
+
+        .dashboard-brand-right {
+            display: none;
+            color: var(--primary-teal);
+            font-weight: 700;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+
+        .dashboard-brand-left {
+            display: none;
+            color: var(--primary-teal);
+            font-weight: 700;
+            font-size: 18px;
+            margin-right: 15px;
         }
 
         .btn-logout {
-            background: var(--accent-orange);
-            color: var(--secondary-ivory);
+            background: #e74c3c;
+            color: white;
             border: none;
             padding: 8px 20px;
             border-radius: 5px;
             cursor: pointer;
             transition: background 0.3s ease;
+            font-weight: 600;
         }
 
         .btn-logout:hover {
@@ -401,6 +446,10 @@
 
         /* Responsive */
         @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
             .sidebar {
                 transform: translateX(-100%);
                 transition: transform 0.3s ease;
@@ -416,6 +465,14 @@
 
             .dashboard-cards {
                 grid-template-columns: 1fr;
+            }
+
+            .top-header {
+                justify-content: space-between;
+            }
+
+            .dashboard-brand-left {
+                display: block;
             }
         }
 
@@ -444,13 +501,13 @@
 <body>
     <div class="dashboard-container">
         <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="sidebar-header" style="display: flex; align-items: center; justify-content: center;">
+        <div class="sidebar" id="dashboardSidebar">
+            <div class="sidebar-header"
+                style="display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.1);">
                 <img src="assets/images/logo.png"
                     style="height: 30px; margin-right: 10px; cursor: pointer; filter: var(--logo-filter);"
                     onclick="goHome()" />
-                <div style="color: #16A085 !important; font-size: 20px !important; font-weight: 700 !important; font-family: Arial, sans-serif !important; white-space: nowrap !important; cursor: pointer;"
-                    onclick="goHome()">Cooking School</div>
+                <div class="sidebar-brand-name" onclick="goHome()">Cooking School</div>
             </div>
 
             <div class="theme-toggle-container">
@@ -500,16 +557,30 @@
                         <span>Event Inquiries</span>
                     </a>
                 </div>
+                <a href="#" class="menu-item" onclick="logout()"
+                    style="color: #ff6b6b; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px;">
+                    <i class="fa fa-sign-out"></i>
+                    <span>Logout</span>
+                </a>
             </div>
         </div>
 
         <!-- Main Content -->
         <div class="main-content">
             <div class="top-header">
+                <div class="dashboard-brand-left" style="display: flex; align-items: center;">
+                    <img src="assets/images/logo.png"
+                        style="height: 24px; margin-right: 8px; filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);" />
+                    Cooking School
+                </div>
                 <h1 class="page-title" id="pageTitle">Dashboard Overview</h1>
                 <div class="header-actions">
                     <button class="btn-logout" onclick="logout()">
                         <i class="fa fa-sign-out"></i> Logout
+                    </button>
+                    <button class="mobile-toggle" onclick="toggleSidebar()" id="mobileToggle"
+                        style="margin-left: 10px;">
+                        <i class="fa fa-bars"></i>
                     </button>
                 </div>
             </div>
@@ -793,6 +864,28 @@
                 loadGuestData();
             }
             loadDashboardData();
+        });
+
+        function toggleSidebar() {
+            document.getElementById('dashboardSidebar').classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function (event) {
+            const sidebar = document.getElementById('dashboardSidebar');
+            const toggle = document.getElementById('mobileToggle');
+            if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                sidebar.classList.remove('show');
+            }
+        });
+
+        // Theme Toggle Logic
+        document.getElementById('theme-toggle').addEventListener('click', function () {
+            const body = document.body;
+            body.classList.toggle('dark-theme');
+            const theme = body.classList.contains('dark-theme') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+            this.innerHTML = theme === 'dark' ? '<i class="fa fa-sun-o"></i> Light Mode' : '<i class="fa fa-moon-o"></i> Dark Mode';
         });
 
         // Load guest user data

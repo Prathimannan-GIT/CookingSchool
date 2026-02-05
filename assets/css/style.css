@@ -6,13 +6,18 @@ Author URI: http://bootstrapthemes.co
    Author's custom styles
    ========================================================================== */
 :root {
+    --primary-color: #16A085;
+    --secondary-color: #D35400;
     --bg-color: #ffffff;
     --text-color: #797979;
     --heading-color: #34495E;
     --section-bg: #ffffff;
-    --footer-bg: #2C3E50;
+    --footer-bg: #1a1a1a;
     --card-bg: #ffffff;
     --border-color: rgba(0, 0, 0, 0.08);
+    --white: #ffffff;
+    --nav-bg: #2C3E50;
+    /* Solid Dark Blue/Slate */
 }
 
 .dark-theme {
@@ -23,6 +28,8 @@ Author URI: http://bootstrapthemes.co
     --footer-bg: #000000;
     --card-bg: #333333;
     --border-color: rgba(255, 255, 255, 0.1);
+    --nav-bg: #000000;
+    /* Solid Black */
 }
 
 html,
@@ -136,25 +143,46 @@ body {
 
 /* Theme Toggle Button Styles */
 .theme-toggle-btn {
-    background: none;
-    border: none;
-    color: #000000;
-    font-size: 20px;
+    background: #f1f1f1;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-size: 18px;
     cursor: pointer;
-    padding: 10px;
-    margin-left: 15px;
-    transition: transform 0.3s ease;
+    padding: 8px;
+    margin-left: 10px;
+    margin-top: 10px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 40px;
+    height: 40px;
 }
 
-.dark-theme .theme-toggle-btn {
-    color: #ffffff;
+.mobile-only {
+    display: none;
 }
 
-.theme-toggle-btn:hover {
-    transform: scale(1.1);
+.desktop-only {
+    display: block;
+}
+
+.nav-toggle-link {
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.nav-toggle-link i {
+    width: 20px;
+    text-align: center;
+}
+
+.nav-toggle-link:hover {
+    color: var(--secondary-color) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 img {
@@ -286,6 +314,8 @@ h1 {
     font-family: 'Roboto', sans-serif;
     font-weight: 700;
     color: #fff;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 h2 {
@@ -710,14 +740,10 @@ input::-ms-input-placeholder {
     left: 0;
     right: 0;
     z-index: 300;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
-    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
-    background-color: rgba(52, 73, 94, 0.64);
-    -webkit-transition: all .3s;
-    -moz-transition: all .3s;
-    transition: all .3s;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    background-color: var(--nav-bg) !important;
+    transition: all 0.3s;
     height: 75px;
-
 }
 
 
@@ -743,10 +769,10 @@ input::-ms-input-placeholder {
 .main_menu_bg .navbar-default .navbar-nav>.active>a,
 .navbar-default .navbar-nav>.active>a:hover,
 .navbar-default .navbar-nav>.active>a:focus {
-    color: #D35400;
-    background: url(../images/selectmenu.png) no-repeat bottom center;
-    padding-bottom: 20px;
-
+    color: #f1c40f !important;
+    background: transparent;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #f1c40f;
 }
 
 .main_menu_bg .navbar-nav>li>a {
@@ -757,8 +783,16 @@ input::-ms-input-placeholder {
     color: #fff;
 }
 
+.navbar-brand {
+    display: flex !important;
+    align-items: center;
+    padding: 15px 0;
+}
+
 .navbar-brand>img {
-    max-width: 80%;
+    height: 30px;
+    margin-right: 10px;
+    max-width: none;
 }
 
 .navbar-default .navbar-nav>.open>a,
@@ -830,20 +864,21 @@ input::-ms-input-placeholder {
 
 .home .main_home {
     padding-top: 250px;
+    text-align: center;
 }
 
 .home .main_home h1 {
     color: #fff;
     padding-bottom: 25px;
-    width: 85%;
+    width: 100%;
 }
 
 .home .main_home p.subtitle {
-    color: #16A085;
+    color: #f1c40f;
     padding-bottom: 25px;
     font-family: 'Roboto', sans-serif;
     font-weight: 500;
-    font-size: 2.5rem;
+    font-size: 2rem;
     text-transform: uppercase;
 }
 
@@ -931,9 +966,8 @@ input::-ms-input-placeholder {
 }
 
 .single_service h3 {
-    color: #34495E;
+    color: var(--heading-color);
     font-size: 1.125rem;
-
 }
 
 
@@ -949,9 +983,12 @@ input::-ms-input-placeholder {
 }
 
 .main_choose_area .lesson_title p {
-    color: #E67E22;
+    color: #ffffff;
     text-transform: uppercase;
     margin-bottom: 90px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
 }
 
 .main_choose_area .main_choose_content {}
@@ -1090,14 +1127,26 @@ input::-ms-input-placeholder {
     margin-top: 80px;
 }
 
-.main_newsletter .single_sewsletter_content .form-group {}
+.subscription-form {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+}
 
-.main_newsletter .single_sewsletter_content .form-group input[type="submit"] {
-    height: 35px;
-    padding: 0.06em 2em;
-    min-width: 30%;
-    margin-left: 3%;
-    margin-top: 0px;
+.subscription-form .form-control {
+    flex: 1;
+    height: 45px !important;
+    margin: 0 !important;
+}
+
+.subscription-form .btn {
+    height: 45px !important;
+    padding: 0 30px !important;
+    margin: 0 !important;
 }
 
 
@@ -1142,7 +1191,7 @@ input::-ms-input-placeholder {
 .about .main_about_content_area .single_about_right_content .right_single_about_skill .right_about_bottom_cotent {
     padding: 20px 0px;
     margin-top: 30px;
-    oveflow: hidden;
+    overflow: hidden;
 }
 
 
@@ -1163,11 +1212,18 @@ input::-ms-input-placeholder {
 }
 
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content {
-    background: #fff;
-    padding: 15px 20px;
-    width: 95%;
-    border: 2px solid #16A085;
+    background: var(--card-bg);
+    padding: 30px 20px;
+    width: 100%;
+    border: 2px solid var(--primary-color);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
 
+.blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content h4 {
@@ -1188,7 +1244,8 @@ input::-ms-input-placeholder {
 }
 
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content p.blog_love {
-    color: #16A085;
+    color: var(--primary-color);
+    font-weight: 700;
 }
 
 .blog_btn {
@@ -1226,7 +1283,7 @@ input::-ms-input-placeholder {
 .main_testimonial {}
 
 .main_testimonial .head_title p {
-    color: #E67E22;
+    color: #ffffff;
     font-size: 1.125rem;
     font-weight: 600;
     letter-spacing: 2px;
@@ -1239,10 +1296,13 @@ blockquote .small {
 }
 
 .carousel-inner .item .impress {
-    font-size: 30px;
+    font-size: 28px;
     text-transform: uppercase;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: #ffffff;
 }
 
 
@@ -1299,7 +1359,7 @@ blockquote .small {
 }
 
 .counter .single_counter_right_area .single_counter_right p {
-    color: #34495E;
+    color: var(--text-color);
     font-family: 'Roboto', sans-serif;
     font-weight: 700;
 }

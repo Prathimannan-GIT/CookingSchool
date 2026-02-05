@@ -51,6 +51,13 @@
                             <div class="container-fluid">
                                 <!-- Brand and toggle get grouped for better mobile display -->
                                 <div class="navbar-header">
+                                    <a class="navbar-brand" href="index.html">
+                                        <img src="assets/images/logo.png"
+                                            style="height: 30px; margin-right: 10px; filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);" />
+                                        <span style="font-weight: 700; color: #16A085; font-size: 24px;">Cooking
+                                            School</span>
+                                    </a>
+
                                     <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                                         data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
                                         <span class="sr-only">Toggle navigation</span>
@@ -58,11 +65,6 @@
                                         <span class="icon-bar"></span>
                                         <span class="icon-bar"></span>
                                     </button>
-                                    <a class="navbar-brand" href="#home" style="display: flex; align-items: center;">
-                                        <img src="assets/images/logo.png"
-                                            style="height: 30px; margin-right: 10px; filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);" />
-                                        <span style="font-weight: 700; color: #16A085;">Cooking School</span>
-                                    </a>
                                 </div>
 
                                 <!-- Collect the nav links, forms, and other content for toggling -->
@@ -72,27 +74,39 @@
                                 <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 
                                     <ul class="nav navbar-nav navbar-right">
-                                        <li>
-                                            <button id="rtl-toggle" class="theme-toggle-btn" style="margin-right: 10px;"
-                                                title="Toggle LTR/RTL">
-                                                <i class="fa fa-align-right"></i>
-                                            </button>
-                                        </li>
-                                        <li>
-                                            <button id="theme-toggle" class="theme-toggle-btn"
-                                                title="Toggle Dark/Light Mode">
-                                                <i class="fa fa-moon-o"></i>
-                                            </button>
-                                        </li>
                                         <li><a href="#home">Home</a></li>
-                                        <li><a href="#choose">Recipes</a></li>
+                                        <li><a href="#recipes">Recipes</a></li>
                                         <li><a href="#portfolio">Gallery</a></li>
                                         <li><a href="#about"> About us</a></li>
                                         <li><a href="#blog">Blog</a></li>
                                         <li><a href="#contact">Contact</a></li>
                                         <li><a href="login.html">Login</a></li>
                                         <li><a href="register.html">Register</a></li>
-                                        <li><a href="dashboard.html">Dashboard</a></li>
+                                        <li><a href="dashboard.html"
+                                                style="color: #16A085; font-weight: 700;">Dashboard</a></li>
+
+                                        <li class="dropdown">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+                                                aria-haspopup="true" aria-expanded="false">Settings <span
+                                                    class="caret"></span></a>
+                                            <ul class="dropdown-menu"
+                                                style="background-color: var(--nav-bg); min-width: 180px;">
+                                                <li>
+                                                    <a href="javascript:void(0)" id="theme-toggle"
+                                                        class="nav-toggle-link">
+                                                        <i class="fa fa-moon-o" style="margin-right: 10px;"></i>
+                                                        <span class="theme-text">Dark Mode</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="javascript:void(0)" id="rtl-toggle"
+                                                        class="nav-toggle-link">
+                                                        <i class="fa fa-align-right" style="margin-right: 10px;"></i>
+                                                        <span class="direction-text">RTL Layout</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
 
 
                                         <li>
@@ -263,106 +277,61 @@
 
 
 
-    <section id="portfolio" class="portfolio">
+    </section> <!-- End of portfolio two Section -->
+
+
+    <section id="recipes" class="recipes sections lightbg">
         <div class="container">
             <div class="row">
-                <div class="main_mix_content text-center sections">
-                    <div class="head_title">
-                        <h2>OUR PORTFOLIO</h2>
+                <div class="head_title text-center">
+                    <h2>POPULAR RECIPES</h2>
+                    <div class="separator"></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="recipe_card dashboard-card"
+                        style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Recipe 1" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Healthy Avocado Salad</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Avocado,
+                                Spinach, Tomato, Olive Oil, Lemon.</p>
+                            <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Chop veggies 2. Mix oil and lemon
+                                3. Toss everything together.</p>
+                        </div>
                     </div>
-                    <div class="main_mix_menu">
-                        <ul>
-                            <li class="btn btn-primary filter" data-filter="all">FISH</li>
-                            <li class="btn btn-primary filter" data-filter=".cat1">MEAT</li>
-                            <li class="btn btn-primary filter" data-filter=".cat2">OLIVE OIL</li>
-                            <li class="btn btn-primary filter" data-filter=".cat3">SPANISH</li>
-                            <li class="btn btn-primary filter" data-filter=".cat4">TOP 10</li>
-                        </ul>
+                </div>
+                <div class="col-md-4">
+                    <div class="recipe_card dashboard-card"
+                        style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Recipe 2" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Homemade Margherita Pizza</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Pizza
+                                dough, Tomato sauce, Mozzarella, Basil.</p>
+                            <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Spread sauce 2. Add cheese 3. Bake
+                                at 450°F for 12 mins.</p>
+                        </div>
                     </div>
-
-                    <div id="mixcontent" class="mixcontent">
-                        <div class="col-md-4 mix cat1 no-padding">
-                            <div class="single_mixi_portfolio">
-                                <img src="assets/images/pf1.jpg" alt="" />
-                                <div class="mixi_portfolio_overlay">
-                                    <div class="overflow_hover_text">
-                                        <h2>INGREDIENTS</h2>
-                                        <p>ARE IMPORTANT FOR COOKING ?</p>
-                                        <a href=""><i class="lnr lnr-plus-circle"></i></a>
-                                    </div>
-                                </div>
-                            </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="recipe_card dashboard-card"
+                        style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
+                        <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Recipe 3" style="width: 100%; height: 200px; object-fit: cover;">
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Grilled Salmon Steak</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Salmon
+                                fillet, Asparagus, Herbs, Butter.</p>
+                            <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Season salmon 2. Grill for 4 mins
+                                each side 3. Serve with asparagus.</p>
                         </div>
-                        <div class="col-md-4 mix cat2 no-padding">
-                            <div class="single_mixi_portfolio">
-                                <img src="assets/images/pf2.jpg" alt="" />
-                                <div class="mixi_portfolio_overlay">
-                                    <div class="overflow_hover_text">
-                                        <h2>INGREDIENTS</h2>
-                                        <p>ARE IMPORTANT FOR COOKING ?</p>
-                                        <a href=""><i class="lnr lnr-plus-circle"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4 mix cat1 cat4 no-padding">
-                            <div class="single_mixi_portfolio">
-                                <img src="assets/images/pf3.jpg" alt="" />
-                                <div class="mixi_portfolio_overlay">
-                                    <div class="overflow_hover_text">
-                                        <h2>INGREDIENTS</h2>
-                                        <p>ARE IMPORTANT FOR COOKING ?</p>
-                                        <a href=""><i class="lnr lnr-plus-circle"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4 mix cat3 cat4 no-padding">
-                            <div class="single_mixi_portfolio">
-                                <img src="assets/images/pf4.jpg" alt="" />
-                                <div class="mixi_portfolio_overlay">
-                                    <div class="overflow_hover_text">
-                                        <h2>INGREDIENTS</h2>
-                                        <p>ARE IMPORTANT FOR COOKING ?</p>
-                                        <a href=""><i class="lnr lnr-plus-circle"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4 mix cat4 no-padding">
-                            <div class="single_mixi_portfolio">
-                                <img src="assets/images/pf5.jpg" alt="" />
-                                <div class="mixi_portfolio_overlay">
-                                    <div class="overflow_hover_text">
-                                        <h2>INGREDIENTS</h2>
-                                        <p>ARE IMPORTANT FOR COOKING ?</p>
-                                        <a href=""><i class="lnr lnr-plus-circle"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-4 mix cat1 cat2 no-padding">
-                            <div class="single_mixi_portfolio">
-                                <img src="assets/images/pf1.jpg" alt="" />
-                                <div class="mixi_portfolio_overlay">
-                                    <div class="overflow_hover_text">
-                                        <h2>INGREDIENTS</h2>
-                                        <p>ARE IMPORTANT FOR COOKING ?</p>
-                                        <a href=""><i class="lnr lnr-plus-circle"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="portfolio_btn_area">
-                            <a href="" class="btn btn-md">LOAD MORE</a>
-                        </div>
-                        <div class="gap"></div>
                     </div>
                 </div>
             </div>
         </div>
-    </section> <!-- End of portfolio two Section -->
+    </section>
 
 
 
@@ -383,12 +352,12 @@
 
                         <div class="single_sewsletter_content">
                             <div class="row">
-                                <div class="col-sm-8 col-sm-offset-2">
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name="name" placeholder="first name"
+                                <div class="col-sm-8 col-sm-offset-2 text-center">
+                                    <form class="subscription-form">
+                                        <input type="text" class="form-control" name="name" placeholder="Full Name"
                                             required="">
-                                        <input type="submit" value="SUBSCRIBE" class="btn btn-primary" />
-                                    </div>
+                                        <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -752,10 +721,130 @@
     </section>
 
 
-    <section id="contact" class="footer_widget" style="background: #1a1a1a; color: #eee; padding: 80px 0 40px;">
+    <section id="contact" class="contact sections">
         <div class="container">
             <div class="row">
-                <div class="col-md-4 col-sm-12 mb-4">
+                <div class="head_title text-center">
+                    <h2>GET IN TOUCH</h2>
+                    <div class="separator"></div>
+                </div>
+
+                <div class="main_contact">
+                    <div class="row">
+                        <!-- Contact Form -->
+                        <div class="col-md-7 col-sm-12">
+                            <div class="contact_form_area">
+                                <form id="contact_form" class="dashboard-card"
+                                    style="padding: 40px; border-top: 5px solid #16A085;">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" name="name"
+                                                    style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                                    placeholder="Your Name" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="email" class="form-control" name="email"
+                                                    style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                                    placeholder="Your Email" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" name="subject"
+                                            style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                            placeholder="Subject" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea class="form-control" name="message"
+                                            style="width: 100%; height: 160px; border: 1px solid #ddd; background: #fff; color: #333; border-radius: 10px; padding: 15px;"
+                                            placeholder="Message" required></textarea>
+                                    </div>
+                                    <div class="text-left">
+                                        <button type="submit" class="btn btn-primary" style="padding: 12px 30px;">SEND
+                                            MESSAGE</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Contact Info & Map -->
+                        <div class="col-md-5 col-sm-12">
+                            <div class="contact_details_area" style="padding: 20px 0;">
+                                <div class="single_message_right_info"
+                                    style="background: var(--card-bg); border: 1px solid rgba(22, 160, 133, 0.2); border-radius: 12px;">
+                                    <h4
+                                        style="color: #34495E; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center;">
+                                        <span
+                                            style="width: 5px; height: 20px; background: #16A085; display: inline-block; margin-right: 10px; border-radius: 2px;"></span>
+                                        Business Details
+                                    </h4>
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                            <div
+                                                style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                <i class="fa fa-map-marker"
+                                                    style="color: #16A085; font-size: 20px;"></i>
+                                            </div>
+                                            <div>
+                                                <h5
+                                                    style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
+                                                    Address</h5>
+                                                <p style="margin: 0; color: #797979; font-size: 14px;">123 Culinary Ave,
+                                                    Foodie City, FC 12345</p>
+                                            </div>
+                                        </li>
+                                        <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                            <div
+                                                style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                <i class="fa fa-phone" style="color: #16A085; font-size: 20px;"></i>
+                                            </div>
+                                            <div>
+                                                <h5
+                                                    style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
+                                                    Phone</h5>
+                                                <p style="margin: 0; color: #797979; font-size: 14px;">+01 234 567 8901
+                                                </p>
+                                            </div>
+                                        </li>
+                                        <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                            <div
+                                                style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                <i class="fa fa-envelope" style="color: #16A085; font-size: 20px;"></i>
+                                            </div>
+                                            <div>
+                                                <h5
+                                                    style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
+                                                    Email</h5>
+                                                <p style="margin: 0; color: #797979; font-size: 14px;">
+                                                    info@cookingschool.com</p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="map_area"
+                                    style="margin-top: 30px; height: 180px; background: #f9f9f9; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed #ccc;">
+                                    <i class="fa fa-map-o"
+                                        style="font-size: 40px; color: #ddd; margin-bottom: 10px;"></i>
+                                    <span style="color: #aaa; font-size: 13px; font-weight: 600;">INTERACTIVE MAP
+                                        PLACEHOLDER</span>
+                                    <span style="color: #ccc; font-size: 11px;">Google Maps Integration Coming
+                                        Soon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="footer" class="footer_widget" style="background: #1a1a1a; color: #eee; padding: 80px 0 40px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-sm-12 mb-4">
                     <div class="footer_logo" style="display: flex; align-items: center; margin-bottom: 25px;">
                         <img src="assets/images/logo.png" alt=""
                             style="height: 50px; margin-right: 15px; filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);" />
@@ -779,43 +868,23 @@
                     </div>
                 </div>
 
-                <div class="col-md-4 col-sm-6 mb-4">
+                <div class="col-md-6 col-sm-12 mb-4 text-md-right text-sm-center">
                     <h4
-                        style="color: #fff; font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 10px;">
+                        style="color: #fff; font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 10px; display: inline-block;">
                         QUICK LINKS <span
-                            style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #16A085;"></span>
+                            style="position: absolute; bottom: 0; right: 0; width: 40px; height: 2px; background: #16A085;"></span>
                     </h4>
                     <ul style="list-style: none; padding: 0;">
                         <li style="margin-bottom: 12px;"><a href="#home" style="color: #ccc; transition: 0.3s;">Home</a>
                         </li>
-                        <li style="margin-bottom: 12px;"><a href="#choose"
+                        <li style="margin-bottom: 12px;"><a href="#recipes"
                                 style="color: #ccc; transition: 0.3s;">Recipes</a></li>
                         <li style="margin-bottom: 12px;"><a href="#portfolio"
                                 style="color: #ccc; transition: 0.3s;">Gallery</a></li>
                         <li style="margin-bottom: 12px;"><a href="#blog" style="color: #ccc; transition: 0.3s;">Blog</a>
                         </li>
-                    </ul>
-                </div>
-
-                <div class="col-md-4 col-sm-6 mb-4">
-                    <h4
-                        style="color: #fff; font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 10px;">
-                        CONTACT INFO <span
-                            style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #16A085;"></span>
-                    </h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
-                            <i class="fa fa-envelope" style="color: #16A085; margin-right: 12px; font-size: 18px;"></i>
-                            <span style="color: #ccc;">info@cookingschool.com</span>
-                        </li>
-                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
-                            <i class="fa fa-phone" style="color: #16A085; margin-right: 12px; font-size: 18px;"></i>
-                            <span style="color: #ccc;">+01 234 567 8901</span>
-                        </li>
-                        <li style="margin-bottom: 15px; display: flex; align-items: center;">
-                            <i class="fa fa-map-marker"
-                                style="color: #16A085; margin-right: 12px; font-size: 18px;"></i>
-                            <span style="color: #ccc;">123 Culinary Ave, Foodie City, FC 12345</span>
+                        <li style="margin-bottom: 12px;"><a href="#contact"
+                                style="color: #ccc; transition: 0.3s;">Contact</a>
                         </li>
                     </ul>
                 </div>
@@ -867,20 +936,37 @@
 
     <script>
         // Theme Toggle Logic
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const themeIcon = themeToggleBtn.querySelector('i');
+        const themeToggles = [document.getElementById('theme-toggle')];
+        const rtlToggles = [document.getElementById('rtl-toggle')];
         const body = document.body;
-
-        // RTL Toggle Logic
-        const rtlToggleBtn = document.getElementById('rtl-toggle');
         const html = document.documentElement;
+
+        function updateThemeUI(isDark) {
+            themeToggles.forEach(btn => {
+                if (!btn) return;
+                const icon = btn.querySelector('i');
+                const text = btn.querySelector('.theme-text');
+                if (isDark) {
+                    if (icon) {
+                        icon.classList.remove('fa-moon-o');
+                        icon.classList.add('fa-sun-o');
+                    }
+                    if (text) text.textContent = 'Light Mode';
+                } else {
+                    if (icon) {
+                        icon.classList.remove('fa-sun-o');
+                        icon.classList.add('fa-moon-o');
+                    }
+                    if (text) text.textContent = 'Dark Mode';
+                }
+            });
+        }
 
         // Load saved theme
         const currentTheme = localStorage.getItem('theme') || 'light';
         if (currentTheme === 'dark') {
             body.classList.add('dark-theme');
-            themeIcon.classList.remove('fa-moon-o');
-            themeIcon.classList.add('fa-sun-o');
+            updateThemeUI(true);
         }
 
         // Load saved RTL
@@ -890,28 +976,29 @@
             html.setAttribute('dir', 'rtl');
         }
 
-        themeToggleBtn.addEventListener('click', () => {
-            body.classList.toggle('dark-theme');
-            const isDark = body.classList.contains('dark-theme');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-
-            if (isDark) {
-                themeIcon.classList.remove('fa-moon-o');
-                themeIcon.classList.add('fa-sun-o');
-            } else {
-                themeIcon.classList.remove('fa-sun-o');
-                themeIcon.classList.add('fa-moon-o');
-            }
+        themeToggles.forEach(btn => {
+            if (!btn) return;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                body.classList.toggle('dark-theme');
+                const isDark = body.classList.contains('dark-theme');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                updateThemeUI(isDark);
+            });
         });
 
-        rtlToggleBtn.addEventListener('click', () => {
-            const isRtl = body.classList.toggle('rtl');
-            if (isRtl) {
-                html.setAttribute('dir', 'rtl');
-            } else {
-                html.removeAttribute('dir');
-            }
-            localStorage.setItem('rtl', isRtl);
+        rtlToggles.forEach(btn => {
+            if (!btn) return;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isRtl = body.classList.toggle('rtl');
+                if (isRtl) {
+                    html.setAttribute('dir', 'rtl');
+                } else {
+                    html.removeAttribute('dir');
+                }
+                localStorage.setItem('rtl', isRtl);
+            });
         });
     </script>
 </body>
