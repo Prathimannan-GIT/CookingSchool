@@ -1,0 +1,172 @@
+/* ========================================
+   TABLET FOOTER REDESIGN (768px - 1024px)
+   ======================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .footer_widget {
+        padding: 60px 0 30px !important;
+    }
+
+    .footer_widget .container {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+    }
+
+    /* Footer Grid Layout - Two Column Structure */
+    .footer_widget .row:first-child {
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+
+    /* About Us Section - Full Width Top */
+    .footer_widget .row:first-child>div:nth-child(1) {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 40px !important;
+        text-align: center !important;
+    }
+
+    .footer_logo {
+        justify-content: center !important;
+        margin-bottom: 20px !important;
+    }
+
+    .footer_widget .row:first-child>div:nth-child(1) p {
+        max-width: 700px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+    }
+
+    /* Social Icons - Centered Row */
+    .footer_socail {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        margin-top: 20px !important;
+    }
+
+    .footer_socail a {
+        margin-right: 0 !important;
+    }
+
+    /* Left Column - Quick Links & Popular Courses */
+    .footer_widget .row:first-child>div:nth-child(2),
+    .footer_widget .row:first-child>div:nth-child(3) {
+        width: 50% !important;
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        margin-bottom: 30px !important;
+    }
+
+    /* Right Column - Contact Info & Newsletter */
+    .footer_widget .row:first-child>div:nth-child(4) {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        margin-top: 20px !important;
+    }
+
+    /* Footer Headings Alignment */
+    .footer_widget h4,
+    .footer_widget h5 {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+        text-align: left !important;
+    }
+
+    .footer_widget h4 span {
+        left: 0 !important;
+        right: auto !important;
+    }
+
+    /* Footer Lists */
+    .footer_widget ul {
+        padding-left: 0 !important;
+        text-align: left !important;
+    }
+
+    .footer_widget ul li {
+        margin-bottom: 10px !important;
+    }
+
+    .footer_widget ul li a {
+        font-size: 14px !important;
+    }
+
+    /* Contact Info List */
+    .footer_widget .row:first-child>div:nth-child(4) ul {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px 20px !important;
+        margin-bottom: 25px !important;
+    }
+
+    .footer_widget .row:first-child>div:nth-child(4) ul li {
+        margin-bottom: 0 !important;
+    }
+
+    .footer_widget .row:first-child>div:nth-child(4) ul li span,
+    .footer_widget .row:first-child>div:nth-child(4) ul li a {
+        font-size: 13px !important;
+    }
+
+    /* Newsletter Section */
+    .footer_widget .row:first-child>div:nth-child(4)>div:last-child {
+        margin-top: 20px !important;
+        max-width: 100% !important;
+    }
+
+    .footer_widget .row:first-child>div:nth-child(4) h5 {
+        font-size: 15px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .footer_widget .row:first-child>div:nth-child(4) form {
+        max-width: 400px !important;
+    }
+
+    .footer_widget .row:first-child>div:nth-child(4) form input {
+        font-size: 13px !important;
+        padding: 10px 12px !important;
+    }
+
+    .footer_widget .row:first-child>div:nth-child(4) form button {
+        padding: 10px 18px !important;
+    }
+
+    /* Bottom Copyright Section */
+    .footer_widget hr {
+        margin-top: 35px !important;
+        margin-bottom: 25px !important;
+    }
+
+    .footer_widget .row:last-child>div {
+        text-align: center !important;
+        margin-bottom: 10px !important;
+    }
+
+    .footer_widget .row:last-child p {
+        font-size: 13px !important;
+    }
+
+    .footer_widget .row:last-child a {
+        font-size: 13px !important;
+        margin: 0 8px !important;
+    }
+
+    /* Ensure proper spacing between sections */
+    .footer_widget .row:first-child>div {
+        padding-top: 0 !important;
+    }
+
+    /* Typography Consistency */
+    .footer_widget {
+        font-size: 14px !important;
+    }
+}

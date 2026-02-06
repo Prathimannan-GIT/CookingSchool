@@ -13,17 +13,15 @@
 
     <link rel="stylesheet" href="assets/css/font-awesome.min.css">
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 
     <style>
         :root {
-            --primary-teal: #16A085;
             --secondary-ivory: #FFFBF5;
             --accent-orange: #E67E22;
-            --bg-color: linear-gradient(135deg, var(--primary-teal) 0%, #148F77 100%);
+            --bg-color: linear-gradient(135deg, var(--brand-color) 0%, var(--brand-color-dark) 100%);
             --card-bg: var(--secondary-ivory);
-            --text-color: var(--primary-teal);
-            --logo-color: #16A085;
-            --logo-filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);
+            --text-color: var(--brand-color);
         }
 
         .dark-theme {
@@ -31,89 +29,111 @@
             --secondary-ivory: #1e1e1e;
             --card-bg: #222222;
             --text-color: #ffffff;
-            --logo-color: #16A085;
-            --logo-filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);
         }
 
         body {
             background: var(--bg-color);
             min-height: 100vh;
-            font-family: 'Roboto', sans-serif;
+            font-family: var(--font-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0;
             padding: 20px;
             transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
         }
 
         .login-container {
             background: var(--card-bg);
             border-radius: 15px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             padding: 40px;
             border: 2px solid var(--accent-orange);
             transition: background 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            margin: auto;
         }
 
         .logo-container {
             display: flex;
-            align-items: center;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .logo-container img {
-            height: 40px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            filter: var(--logo-filter);
-        }
-
-        .logo-container img:hover {
-            transform: scale(1.05);
-        }
-
-        .brand-name {
-            color: var(--logo-color);
-            font-size: 24px;
-            font-weight: 700;
-            margin-top: 0;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-
-        .brand-name:hover {
-            color: var(--accent-orange);
+            margin-bottom: 25px;
+            width: 100%;
         }
 
         .login-title {
             text-align: center;
             color: var(--text-color);
             margin-bottom: 30px;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 28px;
+            width: 100%;
+            letter-spacing: -0.5px;
+        }
+
+        .success-message,
+        .error-message {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            /* Clear gap between message and form labels */
+            font-size: 14px;
+            line-height: 1.8;
+            /* Vertical gap between sentences */
+            font-weight: 500;
+            display: none;
+            text-align: left;
+            width: 100%;
+            border: 1px solid transparent;
+        }
+
+        .success-message {
+            background: rgba(40, 167, 69, 0.15);
+            color: #2ecc71;
+            border-color: rgba(46, 204, 113, 0.3);
+        }
+
+        .error-message {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border-color: rgba(231, 76, 60, 0.3);
         }
 
         .form-group {
             margin-bottom: 20px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
         }
 
         .form-group label {
             font-weight: 500;
             color: var(--text-color);
             margin-bottom: 8px;
+            text-align: left;
+            font-size: 14px;
         }
 
         .form-control {
-            border: 2px solid #e0e0e0;
+            border: 2px solid rgba(0, 0, 0, 0.1);
             border-radius: 8px;
             padding: 12px 15px;
-            font-size: 14px;
+            font-size: 15px;
             transition: all 0.3s ease;
+            width: 100% !important;
+            height: auto !important;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+        }
+
+        .dark-theme .form-control {
+            border-color: rgba(255, 255, 255, 0.1);
         }
 
         .form-control:focus {
@@ -123,32 +143,56 @@
         }
 
         .btn-login {
-            background: var(--primary-teal);
+            background: var(--brand-color);
             border: none;
             border-radius: 8px;
-            color: var(--secondary-ivory);
-            font-weight: 600;
-            padding: 12px 30px;
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 14px;
             width: 100%;
             font-size: 16px;
             transition: all 0.3s ease;
+            cursor: pointer;
+            margin-top: 10px;
         }
 
         .btn-login:hover {
-            background: #148F77;
+            background: var(--brand-color-dark);
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(22, 160, 133, 0.3);
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .form-check-input {
+            margin: 0 !important;
+            cursor: pointer;
+        }
+
+        .form-check-label {
+            margin: 0 !important;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--text-color);
         }
 
         .forgot-password {
             text-align: center;
             margin-top: 20px;
+            width: 100%;
         }
 
         .forgot-password a {
             color: var(--accent-orange);
             text-decoration: none;
             font-size: 14px;
+            font-weight: 500;
         }
 
         .forgot-password a:hover {
@@ -158,47 +202,30 @@
         .register-link {
             text-align: center;
             margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid var(--accent-orange);
+            padding-top: 25px;
+            border-top: 1px solid rgba(230, 126, 34, 0.3);
+            width: 100%;
         }
 
         .register-link p {
-            color: var(--primary-teal);
+            color: var(--text-color);
             margin: 0;
+            font-size: 14px;
         }
 
         .register-link a {
             color: var(--accent-orange);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .register-link a:hover {
             text-decoration: underline;
         }
 
-        .success-message {
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #c3e6cb;
-            display: none;
-        }
-
-        .error-message {
-            background: #f8d7da;
-            color: #721c24;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid #f5c6cb;
-            display: none;
-        }
-
         .password-toggle {
             position: relative;
+            width: 100%;
         }
 
         .password-toggle i {
@@ -208,19 +235,119 @@
             transform: translateY(-50%);
             cursor: pointer;
             color: #999;
+            z-index: 10;
         }
 
-        .password-toggle i:hover {
-            color: var(--accent-orange);
+        .social-login {
+            margin-top: 30px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .social-login p {
+            position: relative;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-login p::before,
+        .social-login p::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--accent-orange);
+            opacity: 0.3;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-color) !important;
+            background: rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+
+        .dark-theme .btn-social {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-social i {
+            font-size: 18px;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .btn-social:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-orange);
+        }
+
+        .btn-google i {
+            color: #DB4437;
+        }
+
+        .btn-facebook i {
+            color: #4267B2;
+        }
+
+        .btn-github i {
+            color: var(--text-color);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                padding: 30px 20px;
+            }
+
+            .login-title {
+                font-size: 24px;
+            }
+
+            .btn-social {
+                font-size: 13px;
+            }
         }
     </style>
 </head>
 
 <body class="dark-theme">
     <div class="login-container">
-        <div class="logo-container">
-            <img src="assets/images/logo.png" alt="Cooking School" onclick="goHome()">
-            <h3 class="brand-name" onclick="goHome()">Cooking School</h3>
+        <div class="logo-container" style="display: flex; justify-content: center; margin-bottom: 30px;">
+            <a href="index.html" class="global-brand-container">
+                <img src="assets/images/logo.png" class="global-brand-logo" alt="Cooking School" />
+                <span class="global-brand-text">Cooking School</span>
+            </a>
         </div>
 
         <h2 class="login-title">Welcome Back</h2>
@@ -263,6 +390,21 @@
 
         <div class="forgot-password">
             <a href="#" onclick="forgotPassword()">Forgot your password?</a>
+        </div>
+
+        <div class="social-login">
+            <p>Or continue with</p>
+            <div class="social-buttons">
+                <a href="#" class="btn-social btn-google">
+                    <i class="fa fa-google"></i> Continue with Google
+                </a>
+                <a href="#" class="btn-social btn-facebook">
+                    <i class="fa fa-facebook"></i> Continue with Facebook
+                </a>
+                <a href="#" class="btn-social btn-github">
+                    <i class="fa fa-github"></i> Continue with GitHub
+                </a>
+            </div>
         </div>
 
         <div class="register-link">

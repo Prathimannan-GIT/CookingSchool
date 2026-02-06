@@ -7,20 +7,68 @@ jQuery(document).ready(function ($) {
     /*---------------------------------------------*
      * Mobile menu
      ---------------------------------------------*/
-    $('#bs-example-navbar-collapse-1').find('a[href*=#]:not([href=#])').click(function () {
+    /*---------------------------------------------*
+     * Navbar Active State and Smooth Scroll
+     ---------------------------------------------*/
+    function updateActiveNav() {
+        var scrollPos = $(window).scrollTop();
+        var headerHeight = $('.navbar').outerHeight() + 20;
+
+        $('.navbar-nav li a[href^="#"]').each(function () {
+            var currLink = $(this);
+            var refElement = $(currLink.attr("href"));
+
+            if (refElement.length) {
+                if (refElement.position().top - headerHeight <= scrollPos && refElement.position().top + refElement.height() > scrollPos) {
+                    $('.navbar-nav li').removeClass("active");
+                    currLink.parent().addClass("active");
+                }
+            }
+        });
+    }
+
+    $('#bs-example-navbar-collapse-1').find('a[href*="#"]:not([href="#"])').click(function (e) {
         if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
             var target = $(this.hash);
             target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+
             if (target.length) {
+                e.preventDefault();
+
+                // Immediately set active state to avoid lag
+                $('.navbar-nav li').removeClass('active');
+                $(this).parent().addClass('active');
+
                 $('html,body').animate({
                     scrollTop: (target.offset().top - 70)
                 }, 1000);
+
                 if ($('.navbar-toggle').css('display') != 'none') {
                     $(this).parents('.container').find(".navbar-toggle").trigger("click");
                 }
                 return false;
             }
         }
+    });
+
+    // Update active nav on scroll
+    $(window).on('scroll', updateActiveNav);
+
+    // Initial sync on load and hash change
+    $(window).on('load hashchange', function () {
+        var hash = window.location.hash;
+        if (hash) {
+            var activeLink = $('.navbar-nav li a[href="' + hash + '"]');
+            if (activeLink.length) {
+                $('.navbar-nav li').removeClass('active');
+                activeLink.parent().addClass('active');
+            }
+        } else {
+            // Default to Home if no hash
+            $('.navbar-nav li').removeClass('active');
+            $('.navbar-nav li a[href="#home"]').parent().addClass('active');
+        }
+        updateActiveNav();
     });
 
 
@@ -103,6 +151,7 @@ jQuery(document).ready(function ($) {
         loop: true,
         dots: false,
         nav: true,
+        margin: 30,
         navText: [
             "<i class='lnr lnr-chevron-left'></i>",
             "<i class='lnr lnr-chevron-right'></i>"

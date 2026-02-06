@@ -1,0 +1,125 @@
+/* ========================================
+   DASHBOARD MOBILE - Header Title Fix
+   Replace Logo with "DASHBOARD OVERVIEW"
+   ======================================== */
+@media (max-width: 767px) {
+
+    /* Hide the mobile logo (chef hat + Cooking School text) */
+    .header .mobile-logo {
+        display: none !important;
+    }
+
+    /* Show and style the Dashboard Overview title */
+    .header-title #pageTitle {
+        display: block !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        color: var(--accent-color, #16a085) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-align: left !important;
+        line-height: 1.2 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    /* Ensure header title container is properly aligned */
+    .header-title {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex: 1 !important;
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+    }
+
+    /* Ensure header bar has proper vertical centering */
+    .header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 15px 20px !important;
+        min-height: 60px !important;
+    }
+
+    /* Keep mobile toggle button on the left */
+    .mobile-toggle {
+        order: -1 !important;
+        margin-right: 15px !important;
+    }
+
+    /* Header actions stay on the right */
+    .header-actions {
+        order: 2 !important;
+    }
+
+    /* Remove any extra spacing */
+    .header-title a {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+/* Dark theme support */
+body.dark-theme .header-title #pageTitle {
+    color: var(--sidebar-text, #f8fafc) !important;
+}
+
+/* ========================================
+   MOBILE & TABLET - Menu Icon Color Fix
+   Prevent menu icon from turning white in dark mode
+   ======================================== */
+
+/* Mobile view (max-width: 767px) */
+@media (max-width: 767px) {
+    /* Force menu icon to maintain brand color in dark mode */
+    body.dark-theme .mobile-toggle .fa-bars {
+        color: var(--accent-color, #16a085) !important;
+    }
+    
+    /* Ensure menu icon has proper contrast and visibility */
+    body.dark-theme .mobile-toggle {
+        background: var(--card-bg, #1e293b) !important;
+        border-color: var(--border-color, #334155) !important;
+    }
+    
+    /* Maintain consistent icon appearance in light mode */
+    .mobile-toggle .fa-bars {
+        color: var(--accent-color, #16a085) !important;
+    }
+}
+
+/* Tablet view (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    /* Force menu icon to maintain brand color in dark mode */
+    body.dark-theme .mobile-toggle .fa-bars {
+        color: var(--accent-color, #16a085) !important;
+    }
+    
+    /* Ensure menu icon has proper contrast and visibility */
+    body.dark-theme .mobile-toggle {
+        background: var(--card-bg, #1e293b) !important;
+        border-color: var(--border-color, #334155) !important;
+    }
+    
+    /* Maintain consistent icon appearance in light mode */
+    .mobile-toggle .fa-bars {
+        color: var(--accent-color, #16a085) !important;
+    }
+}
+
+/* Extra large mobile/small tablet (640px - 767px) */
+@media (min-width: 640px) and (max-width: 767px) {
+    body.dark-theme .mobile-toggle .fa-bars {
+        color: var(--accent-color, #16a085) !important;
+    }
+    
+    body.dark-theme .mobile-toggle {
+        background: var(--card-bg, #1e293b) !important;
+        border-color: var(--border-color, #334155) !important;
+    }
+    
+    .mobile-toggle .fa-bars {
+        color: var(--accent-color, #16a085) !important;
+    }
+}

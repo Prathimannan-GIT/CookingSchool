@@ -1,0 +1,280 @@
+/* Gallery Companion Content Styles */
+.gallery-content-wrapper {
+    margin-top: 50px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.gallery-companion-content {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(22, 160, 133, 0.2);
+    border-radius: 15px;
+    padding: 40px 35px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.companion-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.companion-header h3 {
+    color: var(--brand-color);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.companion-subtitle {
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-style: italic;
+    margin: 0;
+}
+
+.companion-intro {
+    text-align: left;
+}
+
+.companion-intro p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.cooking-tips-section {
+    background: rgba(22, 160, 133, 0.08);
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid var(--brand-color);
+}
+
+.cooking-tips-section h4 {
+    color: var(--brand-color);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cooking-tips-section h4 i {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-list li {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.tips-list li:last-child {
+    margin-bottom: 0;
+}
+
+.tips-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--brand-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.tips-list li strong {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.featured-highlight {
+    background: linear-gradient(135deg, rgba(230, 126, 34, 0.1) 0%, rgba(22, 160, 133, 0.1) 100%);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(230, 126, 34, 0.3);
+    position: relative;
+}
+
+.highlight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-color);
+    color: #fff;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.highlight-badge i {
+    font-size: 1rem;
+}
+
+.featured-highlight h5 {
+    color: var(--brand-color);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.featured-highlight p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.companion-cta {
+    text-align: center;
+    margin-top: auto;
+}
+
+.btn-gallery-cta {
+    background: var(--brand-color);
+    color: #fff !important;
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(22, 160, 133, 0.3);
+}
+
+.btn-gallery-cta:hover {
+    background: var(--brand-color-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(22, 160, 133, 0.4);
+    text-decoration: none;
+}
+
+.btn-gallery-cta i {
+    font-size: 1.2rem;
+}
+
+.cta-subtext {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* Responsive Adjustments */
+
+/* Tablet View - Balanced Spacing (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .gellary .container {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+        max-width: 100%;
+    }
+
+    .gallery-content-wrapper {
+        padding: 0 15px;
+    }
+
+    .main_gellary_grid {
+        padding: 0;
+    }
+
+    .single_gellary_item {
+        margin-bottom: 20px;
+    }
+
+    .gallery-companion-content {
+        margin-top: 40px;
+        padding: 35px 30px;
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    /* Ensure images don't stretch full width */
+    .single_gellary_item img {
+        max-width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+}
+
+@media (max-width: 991px) {
+    .gallery-content-wrapper {
+        flex-direction: column;
+    }
+
+    .gallery-companion-content {
+        margin-top: 50px;
+        padding: 35px 25px;
+    }
+
+    .companion-header h3 {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-companion-content {
+        padding: 30px 20px;
+        gap: 25px;
+    }
+
+    .companion-header h3 {
+        font-size: 1.5rem;
+    }
+
+    .cooking-tips-section {
+        padding: 20px;
+    }
+
+    .featured-highlight {
+        padding: 20px;
+    }
+
+    .btn-gallery-cta {
+        padding: 12px 30px;
+        font-size: 1rem;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .companion-header h3 {
+        font-size: 1.3rem;
+    }
+
+    .companion-subtitle {
+        font-size: 1rem;
+    }
+
+    .cooking-tips-section h4 {
+        font-size: 1.1rem;
+    }
+
+    .tips-list li {
+        font-size: 0.9rem;
+    }
+}

@@ -1,9 +1,10 @@
-
 .progress-bar4 {
   margin: 0 0 10px;
   overflow: hidden;
-  padding-right: 24px; /* Separate bars from container */
+  padding-right: 24px;
+  /* Separate bars from container */
 }
+
 .progress-title-holder {
   padding-bottom: 40px;
   position: relative;
@@ -12,27 +13,33 @@
   font-size: 15px;
   line-height: 15px;
   font-weight: 400;
-  color: #2e2e2e;  
+  color: #2e2e2e;
 }
-.progress-title {z-index: 100;}
+
+.progress-title {
+  z-index: 100;
+}
+
 .progress-number-wrapper {
   width: 100%;
   z-index: 10;
 }
+
 .progress-number-mark {
   margin-bottom: 4px;
   border-radius: 3px;
   background-color: transparent;
   padding: 0 8px;
   position: absolute;
-  bottom: 0;   
+  bottom: 0;
   -moz-transform: translateX(-50%);
   -o-transform: translateX(-50%);
   transform: translateX(-50%);
   -ms-transform: translateX(-50%);
-  -webkit-transform: translateX(-50%); 
-  border: 1px solid #5e9a28;
-} 
+  -webkit-transform: translateX(-50%);
+  border: 1px solid #16A085;
+}
+
 .progress-number-wrapper,
 .progress-number-mark {
   font-family: Open Sans, sans-serif;
@@ -43,12 +50,13 @@
   font-weight: 600;
   font-style: normal;
   text-transform: none;
-  color: #5e9a28;
+  color: #16A085;
 }
+
 .down-arrow {
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
-  border-top: 5px solid #5e9a28;
+  border-top: 5px solid #16A085;
   position: absolute;
   left: 50%;
   top: 100%;
@@ -56,14 +64,17 @@
   -o-transform: translateX(-50%);
   transform: translateX(-50%);
   -ms-transform: translateX(-50%);
-  -webkit-transform: translateX(-50%);  
+  -webkit-transform: translateX(-50%);
 }
+
 .progress-content-outter {
   height: 2px;
-  background-color: #d7e6c9;
+  background-color: rgba(22, 160, 133, 0.2);
 }
+
 .progress-content {
   height: 2px;
-  background-color: #5e9a28;
-  width: 0%; /* Initial value */
+  background-color: #16A085;
+  width: 0%;
+  /* Initial value */
 }

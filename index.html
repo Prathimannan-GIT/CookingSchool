@@ -30,14 +30,18 @@
 
     <!--Theme custom css -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/gallery-companion.css">
 
     <!--Theme Responsive css-->
     <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link rel="stylesheet" href="assets/css/footer-tablet.css" />
+    <link rel="stylesheet" href="assets/css/footer-mobile.css" />
+    <link rel="stylesheet" href="assets/css/footer-desktop.css" />
 
     <script src="assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
 </head>
 
-<body data-spy="scroll" data-target=".navbar-collapse">
+<body data-target=".navbar-collapse">
     <!--[if lt IE 8]>
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
@@ -51,11 +55,10 @@
                             <div class="container-fluid">
                                 <!-- Brand and toggle get grouped for better mobile display -->
                                 <div class="navbar-header">
-                                    <a class="navbar-brand" href="index.html">
-                                        <img src="assets/images/logo.png"
-                                            style="height: 30px; margin-right: 10px; filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);" />
-                                        <span style="font-weight: 700; color: #16A085; font-size: 24px;">Cooking
-                                            School</span>
+                                    <a class="navbar-brand global-brand-container" href="index.html">
+                                        <img src="assets/images/logo.png" class="global-brand-logo"
+                                            alt="Cooking School" />
+                                        <span class="global-brand-text">Cooking School</span>
                                     </a>
 
                                     <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
@@ -74,14 +77,12 @@
                                 <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 
                                     <ul class="nav navbar-nav navbar-right">
-                                        <li><a href="#home">Home</a></li>
+                                        <li class="active"><a href="#home">Home</a></li>
                                         <li><a href="#recipes">Recipes</a></li>
                                         <li><a href="#portfolio">Gallery</a></li>
                                         <li><a href="#about"> About us</a></li>
                                         <li><a href="#blog">Blog</a></li>
                                         <li><a href="#contact">Contact</a></li>
-                                        <li><a href="login.html">Login</a></li>
-                                        <li><a href="register.html">Register</a></li>
                                         <li><a href="dashboard.html"
                                                 style="color: #16A085; font-weight: 700;">Dashboard</a></li>
 
@@ -124,6 +125,8 @@
                                                 </li>
                                             </ul>
                                         </li>
+                                        <li><a href="login.html">Login</a></li>
+                                        <li><a href="register.html">Register</a></li>
                                     </ul>
 
 
@@ -187,529 +190,822 @@
                 </div>
             </div>
         </div>
-    </section>
 
-
-
-
-
-    <section id="service" class="service">
-        <div class="container">
+        <section id="services" class="service sections text-center">
             <div class="row">
                 <div class="service_border_raund text-center"></div>
-                <div class="main_service_area sections text-center">
+                <div class="main_service_area sections text-center" style="padding-top: 40px;">
                     <div class="head_title text-center">
-                        <h2>what we do?</h2>
+                        <h2>WHAT WE DO?</h2>
                         <div class="separator"></div>
-
                     </div>
-                    <div class="col-sm-4">
-                        <div class="single_service">
-                            <div class="single_service_icon">
-                                <img src="assets/images/service.png" alt="" />
+                    <div class="container">
+                        <div class="col-sm-4">
+                            <div class="single_service">
+                                <div class="single_service_icon">
+                                    <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80"
+                                        alt="Hamburger Workshop"
+                                        style="height: 150px; width: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #16A085; padding: 5px; margin-bottom: 20px;" />
+                                </div>
+                                <h3 style="font-weight: 700; margin-top: 15px;">HAMBURGERS</h3>
+                                <p style="padding: 0 15px;">Master the science of the perfect gourmet burger. From
+                                    artisanal bun
+                                    selection to professional meat grinding techniques, our hands-on workshops transform
+                                    your home cooking into a chef-grade experience.</p>
                             </div>
-
-                            <h3>HAMBURGERS</h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis nunc,
-                                at ullamcorper turpis gravida nec.
-                                Praesent eu ultrices nunc.</p>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="single_service">
+                                <div class="single_service_icon">
+                                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80"
+                                        alt="Baking Classes"
+                                        style="height: 150px; width: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #16A085; padding: 5px; margin-bottom: 20px;" />
+                                </div>
+                                <h3 style="font-weight: 700; margin-top: 15px;">MUFFINS</h3>
+                                <p style="padding: 0 15px;">Delve into the art of professional pastry and baking. Learn
+                                    the
+                                    secrets of perfect crumb structure and flavor infusion for muffins, cupcakes, and
+                                    delicate desserts in our comprehensive baking labs.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="single_service">
+                                <div class="single_service_icon">
+                                    <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80"
+                                        alt="Spices Mastery"
+                                        style="height: 150px; width: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #16A085; padding: 5px; margin-bottom: 20px;" />
+                                </div>
+                                <h3 style="font-weight: 700; margin-top: 15px;">SALT AND PEPPER</h3>
+                                <p style="padding: 0 15px;">Unlock the power of seasoning and spice architecture. This
+                                    course
+                                    focuses on the foundational techniques of flavor balancing, teaching you how to
+                                    elevate simple ingredients into sophisticated culinary works of art.</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-sm-4">
-                        <div class="single_service">
-                            <div class="single_service_icon">
-                                <img src="assets/images/service2.png" alt="" />
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="gellary sections">
+            <div class="container">
+                <div class="row">
+                    <div class="main_gellary_area text-center">
+                        <div class="head_title text-center">
+                            <h2>OUR CULINARY GALLERY</h2>
+                            <div class="separator"></div>
+                        </div>
+
+                        <div class="row gallery-content-wrapper">
+                            <!-- Gallery Images Section -->
+                            <div class="col-lg-8 col-md-12">
+                                <div class="main_gellary_grid">
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="single_gellary_item">
+                                                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    alt="Gourmet Dish" />
+                                                <div class="gellary_overlay">
+                                                    <i class="fa fa-search"></i>
+                                                    <h4>Gourmet Preparation</h4>
+                                                    <p>Exquisite plating techniques</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="single_gellary_item">
+                                                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    alt="Baking Class" />
+                                                <div class="gellary_overlay">
+                                                    <i class="fa fa-search"></i>
+                                                    <h4>Baking Mastery</h4>
+                                                    <p>Mastering the art of pastries</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="single_gellary_item">
+                                                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    alt="Chef at work" />
+                                                <div class="gellary_overlay">
+                                                    <i class="fa fa-search"></i>
+                                                    <h4>Professional Chefs</h4>
+                                                    <p>Learning from the experts</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="single_gellary_item">
+                                                <img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    alt="Spices" />
+                                                <div class="gellary_overlay">
+                                                    <i class="fa fa-search"></i>
+                                                    <h4>Secret Ingredients</h4>
+                                                    <p>Exploring global spices</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="single_gellary_item">
+                                                <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    alt="Fresh Produce" />
+                                                <div class="gellary_overlay">
+                                                    <i class="fa fa-search"></i>
+                                                    <h4>Organic Sources</h4>
+                                                    <p>Using the freshest ingredients</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="single_gellary_item">
+                                                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                                    alt="Desserts" />
+                                                <div class="gellary_overlay">
+                                                    <i class="fa fa-search"></i>
+                                                    <h4>Sweet Endings</h4>
+                                                    <p>Delicate dessert creations</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
-                            <h3>muffins</h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis nunc,
-                                at ullamcorper turpis gravida nec.
-                                Praesent eu ultrices nunc.</p>
+                            <!-- Gallery Companion Content Section -->
+                            <div class="col-lg-4 col-md-12">
+                                <div class="gallery-companion-content">
+                                    <div class="companion-header">
+                                        <h3>Culinary Excellence</h3>
+                                        <p class="companion-subtitle">Where Passion Meets Perfection</p>
+                                    </div>
+
+                                    <div class="companion-intro">
+                                        <p>Explore our vibrant collection of culinary masterpieces created by our
+                                            talented students and expert chefs. Each image tells a story of dedication,
+                                            creativity, and the transformative power of culinary arts.</p>
+                                    </div>
+
+                                    <div class="cooking-tips-section">
+                                        <h4><i class="fa fa-lightbulb-o"></i> Pro Chef Tips</h4>
+                                        <ul class="tips-list">
+                                            <li><strong>Mise en Place:</strong> Always prepare and organize ingredients
+                                                before cooking</li>
+                                            <li><strong>Taste as You Go:</strong> Season throughout the cooking process,
+                                                not just at the end</li>
+                                            <li><strong>Sharp Knives:</strong> A sharp knife is safer and more efficient
+                                                than a dull one</li>
+                                            <li><strong>Room Temperature:</strong> Let ingredients reach room temp for
+                                                even cooking</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="featured-highlight">
+                                        <div class="highlight-badge">
+                                            <i class="fa fa-star"></i>
+                                            <span>Featured This Month</span>
+                                        </div>
+                                        <h5>Advanced Pastry Techniques</h5>
+                                        <p>Master the art of French patisserie with our intensive 8-week course.</p>
+                                    </div>
+
+                                    <div class="companion-cta">
+                                        <a href="#" class="btn btn-primary btn-gallery-cta">
+                                            <i class="fa fa-graduation-cap"></i> Explore Our Courses
+                                        </a>
+                                        <p class="cta-subtext">Join 500+ students mastering culinary arts</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-sm-4">
-                        <div class="single_service">
-                            <div class="single_service_icon">
-                                <img src="assets/images/service3.png" alt="" />
+                </div>
+            </div>
+        </section>
+
+
+        <section id="choose" class="choose greenbackground">
+            <div class="container">
+                <div class="row">
+                    <div class="main_choose_area sections text-center">
+                        <div class="lesson_title">
+                            <p>WHY CHOOSE OUR CULINARY ACADEMY?</p>
+                        </div>
+                        <div class="main_choose_content">
+                            <div class="single_choose_content">
+                                <div class="singel_choose_img">
+                                    <img src="assets/images/choose.png" alt="Culinary Excellence" />
+                                </div>
+
+                                <h2>MASTER THE ART OF COOKING WITH THE EXPERTS</h2>
+                                <p>Join our world-class cooking school and embark on a delicious journey guided by
+                                    professional
+                                    master chefs. We provide hands-on practical training in a state-of-the-art kitchen
+                                    environment, ensuring you master everything from foundational knife skills to
+                                    advanced
+                                    gourmet plating. Whether you're aspiring to start a professional culinary career or
+                                    simply want to impress your friends and family with high-quality recipes and
+                                    techniques,
+                                    our courses are designed to inspire and empower foodies of all levels. Experience
+                                    the joy
+                                    of creating exquisite dishes with the finest ingredients and take your passion for
+                                    food
+                                    to the next level.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="recipes" class="recipes sections lightbg">
+            <div class="container">
+                <div class="row">
+                    <div class="head_title text-center">
+                        <h2>POPULAR RECIPES</h2>
+                        <div class="separator"></div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="recipe_card dashboard-card"
+                            style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Recipe 1" style="width: 100%; height: 200px; object-fit: cover;">
+                            <div style="padding: 20px;">
+                                <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Healthy Avocado Salad</h3>
+                                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong>
+                                    Avocado,
+                                    Spinach, Tomato, Olive Oil, Lemon.</p>
+                                <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Chop veggies 2. Mix oil and
+                                    lemon
+                                    3. Toss everything together.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="recipe_card dashboard-card"
+                            style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Recipe 2" style="width: 100%; height: 200px; object-fit: cover;">
+                            <div style="padding: 20px;">
+                                <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Homemade Margherita Pizza</h3>
+                                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Pizza
+                                    dough, Tomato sauce, Mozzarella, Basil.</p>
+                                <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Spread sauce 2. Add cheese 3.
+                                    Bake
+                                    at 450°F for 12 mins.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="recipe_card dashboard-card"
+                            style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
+                            <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Recipe 3" style="width: 100%; height: 200px; object-fit: cover;">
+                            <div style="padding: 20px;">
+                                <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Grilled Salmon Steak</h3>
+                                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Salmon
+                                    fillet, Asparagus, Herbs, Butter.</p>
+                                <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Season salmon 2. Grill for 4
+                                    mins
+                                    each side 3. Serve with asparagus.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="newsletter" class="newsletter text-center">
+            <div class="container">
+                <div class="row">
+                    <div class="main_newsletter sections">
+                        <div class="col-sm-12">
+                            <div class="single_newsletter_head">
+                                <h2>JOIN OUR NEWSLETTER</h2>
+                                <p>Suspendisse ac nulla eros. Vestibulum elementum placerat erat ac maximus.
+                                    Aliquam quis nisi quis arcu dapibus ornare. Donec vel ex urna. Ut in odio ultricies
+                                    mauris fringilla placerat commodo in augue. </p>
                             </div>
 
-                            <h3>salt and pepper</h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis nunc,
-                                at ullamcorper turpis gravida nec.
-                                Praesent eu ultrices nunc.</p>
+                            <div class="single_sewsletter_content">
+                                <div class="row">
+                                    <div class="col-sm-8 col-sm-offset-2 text-center">
+                                        <form class="subscription-form">
+                                            <input type="text" class="form-control" name="name" placeholder="Full Name"
+                                                required="">
+                                            <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="about" class="about">
+            <div class="container">
+                <div class="row">
+                    <div class="main_about sections">
+                        <div class="head_title text-center">
+                            <h2>OUR CULINARY EXPERTISE</h2>
+                            <div class="separator"></div>
+                        </div>
+
+                        <div class="main_about_content_area">
+                            <div class="single_about_left_img">
+                                <img src="assets/images/ab.jpg" alt="" />
+                            </div>
+
+
+                            <!-- bar 1 -->
+                            <div class="col-sm-8 col-sm-offset-4">
+                                <div class="single_about_right_content">
+                                    <div class="demo4">
+                                        <div class="right_single_about_skill">
+                                            <div class="right_about_top_cotent">
+                                                <div class="right_about_top_img">
+                                                    <img src="assets/images/s_ab1.png" alt="" />
+                                                </div>
+                                                <div class="right_about_top_content">
+                                                    <h3>GOURMET COOKBOOKS</h3>
+                                                    <p>We curate and author exclusive cookbooks that bring the secrets
+                                                        of
+                                                        five-star kitchens directly to your home.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="right_about_bottom_cotent">
+                                                <!-- bar 1 -->
+                                                <div class="progress-bar4" data-percentage="76%">
+                                                    <h4 class="progress-title-holder">
+                                                        <span class="progress-number-wrapper">
+                                                            <span class="progress-number-mark">
+                                                                <span class="percent"></span>
+                                                                <span class="down-arrow"></span>
+                                                            </span>
+                                                        </span>
+                                                    </h4>
+                                                    <div class="progress-content-outter">
+                                                        <div class="progress-content"></div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="right_single_about_skill">
+                                            <div class="right_about_top_cotent">
+                                                <div class="right_about_top_img">
+                                                    <img src="assets/images/s_ab2.png" alt="" />
+                                                </div>
+                                                <div class="right_about_top_content">
+                                                    <h3>CULINARY WORKSHOPS</h3>
+                                                    <p>Join our intensive hands-on workshops designed to master specific
+                                                        cuisines and advanced culinary techniques.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="right_about_bottom_cotent">
+                                                <!-- bar 2 -->
+                                                <div class="progress-bar4" data-percentage="43%">
+                                                    <h4 class="progress-title-holder">
+                                                        <span class="progress-number-wrapper">
+                                                            <span class="progress-number-mark">
+                                                                <span class="percent"></span>
+                                                                <span class="down-arrow"></span>
+                                                            </span>
+                                                        </span>
+                                                    </h4>
+                                                    <div class="progress-content-outter">
+                                                        <div class="progress-content"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="right_single_about_skill">
+                                            <div class="right_about_top_cotent">
+                                                <div class="right_about_top_img">
+                                                    <img src="assets/images/s_ab3.png" alt="" />
+                                                </div>
+                                                <div class="right_about_top_content">
+                                                    <h3>PROFESSIONAL MENTORSHIP</h3>
+                                                    <p>Receive personalized guidance and mentorship from
+                                                        industry-leading
+                                                        chefs to accelerate your culinary career.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="right_about_bottom_cotent">
+                                                <!-- bar 3 -->
+                                                <div class="progress-bar4" data-percentage="92%">
+                                                    <h4 class="progress-title-holder">
+                                                        <span class="progress-number-wrapper">
+                                                            <span class="progress-number-mark">
+                                                                <span class="percent"></span>
+                                                                <span class="down-arrow"></span>
+                                                            </span>
+                                                        </span>
+                                                    </h4>
+                                                    <div class="progress-content-outter">
+                                                        <div class="progress-content"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
                         </div>
                     </div>
 
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
 
-    <section id="choose" class="choose greenbackground">
-        <div class="container">
-            <div class="row">
-                <div class="main_choose_area sections text-center">
-                    <div class="lesson_title">
-                        <p>why choose cooking TEMPLATE?</p>
-                    </div>
-                    <div class="main_choose_content">
-                        <div class="single_choose_content">
-                            <div class="singel_choose_img">
-                                <img src="assets/images/choose.png" alt="" />
+        <section id="blog" class="blog">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-10 col-sm-offset-1">
+                        <div class="main_blog_area text-center sections">
+                            <div class="head_title">
+                                <h2>LATEST FROM BLOG</h2>
+                                <div class="separator"></div>
+                                <p>Stay updated with the latest culinary trends, expert kitchen tips, and exclusive
+                                    recipes
+                                    from our world-class chefs. Our blog is dedicated to inspiring your next culinary
+                                    masterpiece.</p>
                             </div>
 
-                            <h2>BECAUSE WE HAVE SKILLS</h2>
-                            <p>Suspendisse ac nulla eros. Vestibulum elementum placerat erat ac maximus.
-                                Aliquam quis nisi quis arcu dapibus ornare. Donec vel ex urna. Ut in odio ultricies
-                                mauris fringilla placerat commodo in augue. Integer at eros quam. Fusce ac lorem
-                                vehicula,
-                                rutrum velit pharetra, euismod nunc. Cum sociis natoque penatibus et magnis dis
-                                parturient
-                                montes, nascetur ridiculus mus.</p>
+                            <div class="main_blog_content">
+                                <ul class="main_blog">
+                                    <li class="single_blog_content">
+
+                                        <h4>MASTERING SAUCES</h4>
+                                        <h6><i class="fa fa-clock-o"></i> 2 days ago</h6>
+                                        <p>Explore the five mother sauces of classical cuisine and how to adapt them for
+                                            modern dishes.</p>
+
+                                        <div class="separator3"></div>
+
+                                        <p class="blog_love"><i class="fa fa-heart-o"></i> 24</p>
+
+                                    </li>
+                                    <li class="single_blog_content">
+                                        <h4>KITCHEN TOOLS</h4>
+                                        <h6><i class="fa fa-clock-o"></i> 3 days ago</h6>
+                                        <p>Discover the top 10 essential tools every home chef needs to cook like a
+                                            professional.</p>
+
+                                        <div class="separator3"></div>
+
+                                        <p class="blog_love"><i class="fa fa-heart-o"></i> 18</p>
+                                    </li>
+                                    <li class="single_blog_content">
+                                        <h4>FLAVOR PROFILING</h4>
+                                        <h6><i class="fa fa-clock-o"></i> 5 days ago</h6>
+                                        <p>Learn how to balance sweet, sour, salty, and bitter flavors to create
+                                            perfectly
+                                            seasoned meals.</p>
+
+                                        <div class="separator3"></div>
+
+                                        <p class="blog_love"><i class="fa fa-heart-o"></i> 15</p>
+                                    </li>
+                                    <li class="single_blog_content">
+                                        <h4>BAKING BASICS</h4>
+                                        <h6><i class="fa fa-clock-o"></i> 1 week ago</h6>
+                                        <p>A step-by-step guide to mastering the fundamentals of baking, from bread to
+                                            delicate pastries.</p>
+
+                                        <div class="separator3"></div>
+
+                                        <p class="blog_love"><i class="fa fa-heart-o"></i> 32</p>
+                                    </li>
+                                    <li class="single_blog_content">
+                                        <h4>GLOBAL TRENDS</h4>
+                                        <h6><i class="fa fa-clock-o"></i> 2 weeks ago</h6>
+                                        <p>Stay ahead of the curve with our analysis of the most exciting food trends
+                                            shaping the industry.</p>
+
+                                        <div class="separator3"></div>
+
+                                        <p class="blog_love"><i class="fa fa-heart-o"></i> 41</p>
+                                    </li>
+                                    <li class="single_blog_content">
+                                        <h4>CHEF'S SPECIALS</h4>
+                                        <h6><i class="fa fa-clock-o"></i> 3 weeks ago</h6>
+                                        <p>Get access to exclusive, step-by-step recipes from our head chef's private
+                                            collection.</p>
+
+                                        <div class="separator3"></div>
+
+                                        <p class="blog_love"><i class="fa fa-heart-o"></i> 55</p>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="blog_btn">
+                                <a href="" class="btn btn-primary">VIEW ALL POSTS</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
 
 
+        <section id="testimonial" class="testimonial greenbackground">
+            <div class="container">
+                <div class="row">
+                    <div class="main_testimonial sections">
+                        <div class="head_title text-center">
+                            <p>PEOPLE IMPRESSIONS</p>
 
-    </section> <!-- End of portfolio two Section -->
+                        </div>
+                        <div class="col-md-12" data-wow-delay="0.2s">
+                            <div class="carousel slide" data-ride="carousel" id="quote-carousel">
+                                <!-- Bottom Carousel Indicators -->
+                                <ol class="carousel-indicators">
+                                    <li data-target="#quote-carousel" data-slide-to="0" class="active">
+                                        <img class="img-responsive " src="assets/images/team1.jpg" alt="">
 
+                                    </li>
+                                    <li data-target="#quote-carousel" data-slide-to="1">
+                                        <img class="img-responsive" src="assets/images/team1.jpg" alt="">
 
-    <section id="recipes" class="recipes sections lightbg">
-        <div class="container">
-            <div class="row">
-                <div class="head_title text-center">
-                    <h2>POPULAR RECIPES</h2>
-                    <div class="separator"></div>
-                </div>
-                <div class="col-md-4">
-                    <div class="recipe_card dashboard-card"
-                        style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
-                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Recipe 1" style="width: 100%; height: 200px; object-fit: cover;">
-                        <div style="padding: 20px;">
-                            <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Healthy Avocado Salad</h3>
-                            <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Avocado,
-                                Spinach, Tomato, Olive Oil, Lemon.</p>
-                            <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Chop veggies 2. Mix oil and lemon
-                                3. Toss everything together.</p>
+                                    </li>
+                                    <li data-target="#quote-carousel" data-slide-to="2">
+                                        <img class="img-responsive" src="assets/images/team1.jpg" alt="">
+
+                                    </li>
+                                    <li data-target="#quote-carousel" data-slide-to="3">
+                                        <img class="img-responsive" src="assets/images/team1.jpg" alt="">
+
+                                    </li>
+                                </ol>
+
+                                <!-- Carousel Slides / Quotes -->
+                                <div class="carousel-inner text-center">
+
+                                    <!-- Quote 1 -->
+                                    <div class="item active">
+                                        <blockquote>
+                                            <div class="row">
+                                                <div class="col-sm-8 col-sm-offset-2">
+                                                    <p class="impress">IMPRESSED ABOUT OUR THEME? </p>
+                                                    <div class="whiseparator"></div>
+                                                    <small>Someone famous</small>
+                                                </div>
+                                            </div>
+                                        </blockquote>
+                                    </div>
+                                    <!-- Quote 2 -->
+                                    <div class="item">
+                                        <blockquote>
+                                            <div class="row">
+                                                <div class="col-sm-8 col-sm-offset-2">
+                                                    <p class="impress">IMPRESSED ABOUT OUR THEME? </p>
+                                                    <div class="whiseparator"></div>
+                                                    <small>Someone famous</small>
+                                                </div>
+                                            </div>
+                                        </blockquote>
+                                    </div>
+                                    <!-- Quote 3 -->
+                                    <div class="item">
+                                        <blockquote>
+                                            <div class="row">
+                                                <div class="col-sm-8 col-sm-offset-2">
+                                                    <p class="impress">IMPRESSED ABOUT OUR THEME?</p>
+                                                    <div class="whiseparator"></div>
+                                                    <small>Someone famous</small>
+                                                </div>
+                                            </div>
+                                        </blockquote>
+                                    </div>
+                                    <!-- Quote 4 -->
+                                    <div class="item">
+                                        <blockquote>
+                                            <div class="row">
+                                                <div class="col-sm-8 col-sm-offset-2">
+                                                    <p class="impress">IMPRESSED ABOUT OUR THEME?</p>
+                                                    <div class="whiseparator"></div>
+                                                    <small>Someone famous</small>
+                                                </div>
+                                            </div>
+                                        </blockquote>
+                                    </div>
+                                </div>
+
+                                <!-- Carousel Buttons Next/Prev -->
+                                <!-- <a data-slide="prev" href="#quote-carousel" class="left carousel-control"><i class="fa fa-chevron-left"></i></a>
+                                 <a data-slide="next" href="#quote-carousel" class="right carousel-control"><i class="fa fa-chevron-right"></i></a>-->
+                            </div>
                         </div>
                     </div>
+
                 </div>
-                <div class="col-md-4">
-                    <div class="recipe_card dashboard-card"
-                        style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
-                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Recipe 2" style="width: 100%; height: 200px; object-fit: cover;">
-                        <div style="padding: 20px;">
-                            <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Homemade Margherita Pizza</h3>
-                            <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Pizza
-                                dough, Tomato sauce, Mozzarella, Basil.</p>
-                            <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Spread sauce 2. Add cheese 3. Bake
-                                at 450°F for 12 mins.</p>
+            </div>
+        </section>
+
+
+        <section id="counter" class="counter">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="main_counter sections">
+                        <div class="single_left_counter_bg">
+                            <div class="col-sm-12 col-xs-12">
+                                <div class="single_counter_left">
+                                    <h2>OUR <br /> NUMBERS <br /> OF COOKING</h2>
+                                    <p>salt and pepper</p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="recipe_card dashboard-card"
-                        style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
-                        <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Recipe 3" style="width: 100%; height: 200px; object-fit: cover;">
-                        <div style="padding: 20px;">
-                            <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Grilled Salmon Steak</h3>
-                            <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Salmon
-                                fillet, Asparagus, Herbs, Butter.</p>
-                            <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Season salmon 2. Grill for 4 mins
-                                each side 3. Serve with asparagus.</p>
+                        <div class="col-sm-7 col-xs-12">
+                            <div class="single_counter_right_area text-center">
+                                <div class="row">
+                                    <div class="col-sm-4 ">
+                                        <div class="single_counter_right">
+                                            <i class="fa fa-comments-o"></i>
+                                            <h2 class="statistic-counter">423</h2>
+                                            <p>COMMENTS</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="single_counter_right">
+                                            <i class="fa fa-life-ring"></i>
+                                            <h2 class="statistic-counter">1,423</h2>
+                                            <p>RECIPES</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="single_counter_right">
+                                            <i class="fa fa-heart-o"></i>
+                                            <h2 class="statistic-counter">423</h2>
+                                            <p>LOVERS</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
 
+        <section id="contact" class="contact sections">
+            <div class="container">
+                <div class="row">
+                    <div class="head_title text-center">
+                        <h2>GET IN TOUCH</h2>
+                        <div class="separator"></div>
+                    </div>
 
-
-
-
-    <section id="newsletter" class="newsletter text-center">
-        <div class="container">
-            <div class="row">
-                <div class="main_newsletter sections">
-                    <div class="col-sm-12">
-                        <div class="single_newsletter_head">
-                            <h2>JOIN OUR NEWSLETTER</h2>
-                            <p>Suspendisse ac nulla eros. Vestibulum elementum placerat erat ac maximus.
-                                Aliquam quis nisi quis arcu dapibus ornare. Donec vel ex urna. Ut in odio ultricies
-                                mauris fringilla placerat commodo in augue. </p>
-                        </div>
-
-                        <div class="single_sewsletter_content">
-                            <div class="row">
-                                <div class="col-sm-8 col-sm-offset-2 text-center">
-                                    <form class="subscription-form">
-                                        <input type="text" class="form-control" name="name" placeholder="Full Name"
-                                            required="">
-                                        <button type="submit" class="btn btn-primary">SUBSCRIBE</button>
+                    <div class="main_contact">
+                        <div class="row">
+                            <!-- Contact Form -->
+                            <div class="col-md-7 col-sm-12">
+                                <div class="contact_form_area">
+                                    <form id="contact_form" class="dashboard-card"
+                                        style="padding: 40px; border-top: 5px solid #16A085;">
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <div class="form-group">
+                                                    <input type="text" class="form-control" name="name"
+                                                        style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                                        placeholder="Your Name" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="form-group">
+                                                    <input type="email" class="form-control" name="email"
+                                                        style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                                        placeholder="Your Email" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" name="subject"
+                                                style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                                placeholder="Subject" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <textarea class="form-control" name="message"
+                                                style="width: 100%; height: 160px; border: 1px solid #ddd; background: #fff; color: #333; border-radius: 10px; padding: 15px;"
+                                                placeholder="Message" required></textarea>
+                                        </div>
+                                        <div class="text-center" style="margin-top: 30px;">
+                                            <button type="submit" class="btn btn-primary"
+                                                style="padding: 12px 30px;">SEND
+                                                MESSAGE</button>
+                                        </div>
                                     </form>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-
-    <section id="about" class="about">
-        <div class="container">
-            <div class="row">
-                <div class="main_about sections">
-                    <div class="head_title text-center">
-                        <h2>WHAT ABOUT FRUITS?</h2>
-                        <div class="separator"></div>
-                    </div>
-
-                    <div class="main_about_content_area">
-                        <div class="single_about_left_img">
-                            <img src="assets/images/ab.jpg" alt="" />
-                        </div>
-
-
-                        <!-- bar 1 -->
-                        <div class="col-sm-8 col-sm-offset-4">
-                            <div class="single_about_right_content">
-                                <div class="demo4">
-                                    <div class="right_single_about_skill">
-                                        <div class="right_about_top_cotent">
-                                            <div class="right_about_top_img">
-                                                <img src="assets/images/s_ab1.png" alt="" />
-                                            </div>
-                                            <div class="right_about_top_content">
-                                                <h3>COOKCING BOOK</h3>
-                                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In
-                                                    consectetur convallis nunc,
-                                                    at ullamcorper turpis gravida nec. Praesent eu ultrices nunc.</p>
-                                            </div>
-                                        </div>
-                                        <div class="right_about_bottom_cotent">
-                                            <!-- bar 1 -->
-                                            <div class="progress-bar4" data-percentage="76%">
-                                                <h4 class="progress-title-holder">
-                                                    <span class="progress-number-wrapper">
-                                                        <span class="progress-number-mark">
-                                                            <span class="percent"></span>
-                                                            <span class="down-arrow"></span>
-                                                        </span>
-                                                    </span>
-                                                </h4>
-                                                <div class="progress-content-outter">
-                                                    <div class="progress-content"></div>
+                            <!-- Contact Info & Map -->
+                            <div class="col-md-5 col-sm-12">
+                                <div class="contact_details_area" style="padding: 20px 0;">
+                                    <div class="single_message_right_info"
+                                        style="background: var(--card-bg); border: 1px solid rgba(22, 160, 133, 0.2); border-radius: 12px;">
+                                        <h4
+                                            style="color: #34495E; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center;">
+                                            <span
+                                                style="width: 5px; height: 20px; background: #16A085; display: inline-block; margin-right: 10px; border-radius: 2px;"></span>
+                                            Business Details
+                                        </h4>
+                                        <ul style="list-style: none; padding: 0;">
+                                            <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                                <div
+                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                    <i class="fa fa-map-marker"
+                                                        style="color: #16A085; font-size: 20px;"></i>
                                                 </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                    <div class="right_single_about_skill">
-                                        <div class="right_about_top_cotent">
-                                            <div class="right_about_top_img">
-                                                <img src="assets/images/s_ab2.png" alt="" />
-                                            </div>
-                                            <div class="right_about_top_content">
-                                                <h3>COOKCING BOOK</h3>
-                                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In
-                                                    consectetur convallis nunc,
-                                                    at ullamcorper turpis gravida nec. Praesent eu ultrices nunc.</p>
-                                            </div>
-                                        </div>
-                                        <div class="right_about_bottom_cotent">
-                                            <!-- bar 2 -->
-                                            <div class="progress-bar4" data-percentage="43%">
-                                                <h4 class="progress-title-holder">
-                                                    <span class="progress-number-wrapper">
-                                                        <span class="progress-number-mark">
-                                                            <span class="percent"></span>
-                                                            <span class="down-arrow"></span>
-                                                        </span>
-                                                    </span>
-                                                </h4>
-                                                <div class="progress-content-outter">
-                                                    <div class="progress-content"></div>
+                                                <div>
+                                                    <h5
+                                                        style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
+                                                        Address</h5>
+                                                    <p style="margin: 0; color: #797979; font-size: 14px;">123 Culinary
+                                                        Ave,
+                                                        Foodie City, FC 12345</p>
                                                 </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="right_single_about_skill">
-                                        <div class="right_about_top_cotent">
-                                            <div class="right_about_top_img">
-                                                <img src="assets/images/s_ab3.png" alt="" />
-                                            </div>
-                                            <div class="right_about_top_content">
-                                                <h3>COOKCING BOOK</h3>
-                                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In
-                                                    consectetur convallis nunc,
-                                                    at ullamcorper turpis gravida nec. Praesent eu ultrices nunc.</p>
-                                            </div>
-                                        </div>
-                                        <div class="right_about_bottom_cotent">
-                                            <!-- bar 3 -->
-                                            <div class="progress-bar4" data-percentage="92%">
-                                                <h4 class="progress-title-holder">
-                                                    <span class="progress-number-wrapper">
-                                                        <span class="progress-number-mark">
-                                                            <span class="percent"></span>
-                                                            <span class="down-arrow"></span>
-                                                        </span>
-                                                    </span>
-                                                </h4>
-                                                <div class="progress-content-outter">
-                                                    <div class="progress-content"></div>
+                                            </li>
+                                            <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                                <div
+                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                    <i class="fa fa-phone" style="color: #16A085; font-size: 20px;"></i>
                                                 </div>
+                                                <div>
+                                                    <h5
+                                                        style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
+                                                        Phone</h5>
+                                                    <p style="margin: 0; color: #797979; font-size: 14px;">+01 234 567
+                                                        8901
+                                                    </p>
+                                                </div>
+                                            </li>
+                                            <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                                <div
+                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                    <i class="fa fa-envelope"
+                                                        style="color: #16A085; font-size: 20px;"></i>
+                                                </div>
+                                                <div>
+                                                    <h5
+                                                        style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
+                                                        Email</h5>
+                                                    <p style="margin: 0; color: #797979; font-size: 14px;">
+                                                        info@cookingschool.com</p>
+                                                </div>
+                                            </li>
+                                        </ul>
+
+                                        <!-- Social Media Icons -->
+                                        <div class="contact_socials"
+                                            style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(22, 160, 133, 0.1);">
+                                            <h5
+                                                style="color: #34495E; font-weight: 700; margin-bottom: 15px; font-size: 15px;">
+                                                Follow Us</h5>
+                                            <div class="social_icons_list" style="display: flex; gap: 12px;">
+                                                <a href="#" class="contact_social_icon facebook" title="Facebook">
+                                                    <i class="fa fa-facebook"></i>
+                                                </a>
+                                                <a href="#" class="contact_social_icon instagram" title="Instagram">
+                                                    <i class="fa fa-instagram"></i>
+                                                </a>
+                                                <a href="#" class="contact_social_icon twitter" title="Twitter">
+                                                    <i class="fa fa-twitter"></i>
+                                                </a>
+                                                <a href="#" class="contact_social_icon linkedin" title="LinkedIn">
+                                                    <i class="fa fa-linkedin"></i>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
-
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-    <section id="blog" class="blog">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-10 col-sm-offset-1">
-                    <div class="main_blog_area text-center sections">
-                        <div class="head_title">
-                            <h2>LATEST FROM BLOG</h2>
-                            <div class="separator"></div>
-                            <p>Suspendisse ac nulla eros. Vestibulum elementum placerat erat ac maximus.
-                                Aliquam quis nisi quis arcu dapibus ornare. Donec vel ex urna. Ut in odio
-                                ultricies mauris fringilla placerat commodo in augue. </p>
-                        </div>
-
-                        <div class="main_blog_content">
-                            <ul class="main_blog">
-                                <li class="single_blog_content">
-
-                                    <h4>READ THIS FIRST</h4>
-                                    <h6><i class="fa fa-clock-o"></i> 4 day ago</h6>
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis
-                                        nunc.</p>
-
-                                    <div class="separator3"></div>
-
-                                    <p class="blog_love"><i class="fa fa-heart-o"></i> 12</p>
-
-                                </li>
-                                <li class="single_blog_content">
-                                    <h4>READ THIS FIRST</h4>
-                                    <h6><i class="fa fa-clock-o"></i> 4 day ago</h6>
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis
-                                        nunc.</p>
-
-                                    <div class="separator3"></div>
-
-                                    <p class="blog_love"><i class="fa fa-heart-o"></i> 12</p>
-                                </li>
-                                <li class="single_blog_content">
-                                    <h4>READ THIS FIRST</h4>
-                                    <h6><i class="fa fa-clock-o"></i> 4 day ago</h6>
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis
-                                        nunc.</p>
-
-                                    <div class="separator3"></div>
-
-                                    <p class="blog_love"><i class="fa fa-heart-o"></i> 12</p>
-                                </li>
-                                <li class="single_blog_content">
-                                    <h4>READ THIS FIRST</h4>
-                                    <h6><i class="fa fa-clock-o"></i> 4 day ago</h6>
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis
-                                        nunc.</p>
-
-                                    <div class="separator3"></div>
-
-                                    <p class="blog_love"><i class="fa fa-heart-o"></i> 12</p>
-                                </li>
-                                <li class="single_blog_content">
-                                    <h4>READ THIS FIRST</h4>
-                                    <h6><i class="fa fa-clock-o"></i> 4 day ago</h6>
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis
-                                        nunc.</p>
-
-                                    <div class="separator3"></div>
-
-                                    <p class="blog_love"><i class="fa fa-heart-o"></i> 12</p>
-                                </li>
-                                <li class="single_blog_content">
-                                    <h4>READ THIS FIRST</h4>
-                                    <h6><i class="fa fa-clock-o"></i> 4 day ago</h6>
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In consectetur convallis
-                                        nunc.</p>
-
-                                    <div class="separator3"></div>
-
-                                    <p class="blog_love"><i class="fa fa-heart-o"></i> 12</p>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="blog_btn">
-                            <a href="" class="btn btn-primary">VIEW ALL POSTS</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <section id="testimonial" class="testimonial greenbackground">
-        <div class="container">
-            <div class="row">
-                <div class="main_testimonial sections">
-                    <div class="head_title text-center">
-                        <p>PEOPLE IMPRESSIONS</p>
-
-                    </div>
-                    <div class="col-md-12" data-wow-delay="0.2s">
-                        <div class="carousel slide" data-ride="carousel" id="quote-carousel">
-                            <!-- Bottom Carousel Indicators -->
-                            <ol class="carousel-indicators">
-                                <li data-target="#quote-carousel" data-slide-to="0" class="active">
-                                    <img class="img-responsive " src="assets/images/team1.jpg" alt="">
-
-                                </li>
-                                <li data-target="#quote-carousel" data-slide-to="1">
-                                    <img class="img-responsive" src="assets/images/team1.jpg" alt="">
-
-                                </li>
-                                <li data-target="#quote-carousel" data-slide-to="2">
-                                    <img class="img-responsive" src="assets/images/team1.jpg" alt="">
-
-                                </li>
-                                <li data-target="#quote-carousel" data-slide-to="3">
-                                    <img class="img-responsive" src="assets/images/team1.jpg" alt="">
-
-                                </li>
-                            </ol>
-
-                            <!-- Carousel Slides / Quotes -->
-                            <div class="carousel-inner text-center">
-
-                                <!-- Quote 1 -->
-                                <div class="item active">
-                                    <blockquote>
-                                        <div class="row">
-                                            <div class="col-sm-8 col-sm-offset-2">
-                                                <p class="impress">IMPRESSED ABOUT OUR THEME? </p>
-                                                <div class="whiseparator"></div>
-                                                <small>Someone famous</small>
-                                            </div>
-                                        </div>
-                                    </blockquote>
-                                </div>
-                                <!-- Quote 2 -->
-                                <div class="item">
-                                    <blockquote>
-                                        <div class="row">
-                                            <div class="col-sm-8 col-sm-offset-2">
-                                                <p class="impress">IMPRESSED ABOUT OUR THEME? </p>
-                                                <div class="whiseparator"></div>
-                                                <small>Someone famous</small>
-                                            </div>
-                                        </div>
-                                    </blockquote>
-                                </div>
-                                <!-- Quote 3 -->
-                                <div class="item">
-                                    <blockquote>
-                                        <div class="row">
-                                            <div class="col-sm-8 col-sm-offset-2">
-                                                <p class="impress">IMPRESSED ABOUT OUR THEME?</p>
-                                                <div class="whiseparator"></div>
-                                                <small>Someone famous</small>
-                                            </div>
-                                        </div>
-                                    </blockquote>
-                                </div>
-                                <!-- Quote 4 -->
-                                <div class="item">
-                                    <blockquote>
-                                        <div class="row">
-                                            <div class="col-sm-8 col-sm-offset-2">
-                                                <p class="impress">IMPRESSED ABOUT OUR THEME?</p>
-                                                <div class="whiseparator"></div>
-                                                <small>Someone famous</small>
-                                            </div>
-                                        </div>
-                                    </blockquote>
-                                </div>
-                            </div>
-
-                            <!-- Carousel Buttons Next/Prev -->
-                            <!-- <a data-slide="prev" href="#quote-carousel" class="left carousel-control"><i class="fa fa-chevron-left"></i></a>
-                                 <a data-slide="next" href="#quote-carousel" class="right carousel-control"><i class="fa fa-chevron-right"></i></a>-->
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-    <section id="counter" class="counter">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="main_counter sections">
-                    <div class="single_left_counter_bg">
-                        <div class="col-sm-12 col-xs-12">
-                            <div class="single_counter_left">
-                                <h2>OUR <br /> NUMBERS <br /> OF COOKING</h2>
-                                <p>salt and pepper</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-7 col-xs-12">
-                        <div class="single_counter_right_area text-center">
-                            <div class="row">
-                                <div class="col-sm-4 ">
-                                    <div class="single_counter_right">
-                                        <i class="fa fa-comments-o"></i>
-                                        <h2 class="statistic-counter">423</h2>
-                                        <p>COMMENTS</p>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="single_counter_right">
-                                        <i class="fa fa-life-ring"></i>
-                                        <h2 class="statistic-counter">1,423</h2>
-                                        <p>RECIPES</p>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="single_counter_right">
-                                        <i class="fa fa-heart-o"></i>
-                                        <h2 class="statistic-counter">423</h2>
-                                        <p>LOVERS</p>
+                                    <div class="map_area"
+                                        style="margin-top: 30px; height: 250px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(22, 160, 133, 0.2);">
+                                        <iframe
+                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.25280821886!2d-74.1197637392434!3d40.69740344223377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2suk!4v1645000000000!5m2!1sen!2suk"
+                                            width="100%" height="100%" style="border:0;" allowfullscreen=""
+                                            loading="lazy"></iframe>
                                     </div>
                                 </div>
                             </div>
@@ -717,290 +1013,286 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-
-    <section id="contact" class="contact sections">
-        <div class="container">
-            <div class="row">
-                <div class="head_title text-center">
-                    <h2>GET IN TOUCH</h2>
-                    <div class="separator"></div>
-                </div>
-
-                <div class="main_contact">
-                    <div class="row">
-                        <!-- Contact Form -->
-                        <div class="col-md-7 col-sm-12">
-                            <div class="contact_form_area">
-                                <form id="contact_form" class="dashboard-card"
-                                    style="padding: 40px; border-top: 5px solid #16A085;">
-                                    <div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <input type="text" class="form-control" name="name"
-                                                    style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
-                                                    placeholder="Your Name" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="form-group">
-                                                <input type="email" class="form-control" name="email"
-                                                    style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
-                                                    placeholder="Your Email" required>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" name="subject"
-                                            style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
-                                            placeholder="Subject" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <textarea class="form-control" name="message"
-                                            style="width: 100%; height: 160px; border: 1px solid #ddd; background: #fff; color: #333; border-radius: 10px; padding: 15px;"
-                                            placeholder="Message" required></textarea>
-                                    </div>
-                                    <div class="text-left">
-                                        <button type="submit" class="btn btn-primary" style="padding: 12px 30px;">SEND
-                                            MESSAGE</button>
-                                    </div>
-                                </form>
-                            </div>
+        <section id="footer" class="footer_widget" style="background: #1a1a1a; color: #eee; padding: 80px 0 40px;">
+            <div class="container">
+                <div class="row">
+                    <!-- About Us Column -->
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                        <div class="footer_logo global-brand-container" style="margin-bottom: 25px;">
+                            <img src="assets/images/logo.png" alt="Cooking School" class="global-brand-logo" />
+                            <h2 class="global-brand-text">Cooking School</h2>
                         </div>
-
-                        <!-- Contact Info & Map -->
-                        <div class="col-md-5 col-sm-12">
-                            <div class="contact_details_area" style="padding: 20px 0;">
-                                <div class="single_message_right_info"
-                                    style="background: var(--card-bg); border: 1px solid rgba(22, 160, 133, 0.2); border-radius: 12px;">
-                                    <h4
-                                        style="color: #34495E; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center;">
-                                        <span
-                                            style="width: 5px; height: 20px; background: #16A085; display: inline-block; margin-right: 10px; border-radius: 2px;"></span>
-                                        Business Details
-                                    </h4>
-                                    <ul style="list-style: none; padding: 0;">
-                                        <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
-                                            <div
-                                                style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
-                                                <i class="fa fa-map-marker"
-                                                    style="color: #16A085; font-size: 20px;"></i>
-                                            </div>
-                                            <div>
-                                                <h5
-                                                    style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
-                                                    Address</h5>
-                                                <p style="margin: 0; color: #797979; font-size: 14px;">123 Culinary Ave,
-                                                    Foodie City, FC 12345</p>
-                                            </div>
-                                        </li>
-                                        <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
-                                            <div
-                                                style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
-                                                <i class="fa fa-phone" style="color: #16A085; font-size: 20px;"></i>
-                                            </div>
-                                            <div>
-                                                <h5
-                                                    style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
-                                                    Phone</h5>
-                                                <p style="margin: 0; color: #797979; font-size: 14px;">+01 234 567 8901
-                                                </p>
-                                            </div>
-                                        </li>
-                                        <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
-                                            <div
-                                                style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
-                                                <i class="fa fa-envelope" style="color: #16A085; font-size: 20px;"></i>
-                                            </div>
-                                            <div>
-                                                <h5
-                                                    style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
-                                                    Email</h5>
-                                                <p style="margin: 0; color: #797979; font-size: 14px;">
-                                                    info@cookingschool.com</p>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div class="map_area"
-                                    style="margin-top: 30px; height: 180px; background: #f9f9f9; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed #ccc;">
-                                    <i class="fa fa-map-o"
-                                        style="font-size: 40px; color: #ddd; margin-bottom: 10px;"></i>
-                                    <span style="color: #aaa; font-size: 13px; font-weight: 600;">INTERACTIVE MAP
-                                        PLACEHOLDER</span>
-                                    <span style="color: #ccc; font-size: 11px;">Google Maps Integration Coming
-                                        Soon</span>
-                                </div>
-                            </div>
+                        <p style="font-size: 15px; line-height: 1.8; opacity: 0.8; margin-bottom: 30px;">
+                            Empowering culinary enthusiasts with professional techniques and delicious recipes since
+                            2016.
+                            Join our vibrant community and master the art of cooking.
+                        </p>
+                        <div class="footer_socail">
+                            <a href="#"
+                                style="background: #16A085; color: white; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s;"><i
+                                    class="fa fa-facebook"></i></a>
+                            <a href="#"
+                                style="background: #16A085; color: white; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s;"><i
+                                    class="fa fa-twitter"></i></a>
+                            <a href="#"
+                                style="background: #16A085; color: white; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s;"><i
+                                    class="fa fa-instagram"></i></a>
+                            <a href="#"
+                                style="background: #16A085; color: white; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s;"><i
+                                    class="fa fa-youtube-play"></i></a>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="footer" class="footer_widget" style="background: #1a1a1a; color: #eee; padding: 80px 0 40px;">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 col-sm-12 mb-4">
-                    <div class="footer_logo" style="display: flex; align-items: center; margin-bottom: 25px;">
-                        <img src="assets/images/logo.png" alt=""
-                            style="height: 50px; margin-right: 15px; filter: invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%);" />
-                        <h2 style="color: #16A085; margin: 0; font-weight: 800; letter-spacing: -0.5px;">Cooking School
-                        </h2>
+                    <!-- Quick Links Column -->
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                        <h4
+                            style="color: #fff; font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 10px; display: inline-block;">
+                            QUICK LINKS <span
+                                style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #16A085;"></span>
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;"><a href="#home"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right"
+                                        style="margin-right: 8px; color: #16A085;"></i>Home</a>
+                            </li>
+                            <li style="margin-bottom: 12px;"><a href="#about"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right" style="margin-right: 8px; color: #16A085;"></i>About
+                                    Us</a></li>
+                            <li style="margin-bottom: 12px;"><a href="#recipes"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right"
+                                        style="margin-right: 8px; color: #16A085;"></i>Recipes</a></li>
+                            <li style="margin-bottom: 12px;"><a href="#portfolio"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right"
+                                        style="margin-right: 8px; color: #16A085;"></i>Gallery</a></li>
+                            <li style="margin-bottom: 12px;"><a href="#blog"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right"
+                                        style="margin-right: 8px; color: #16A085;"></i>Blog</a>
+                            </li>
+                            <li style="margin-bottom: 12px;"><a href="#contact"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right"
+                                        style="margin-right: 8px; color: #16A085;"></i>Contact</a>
+                            </li>
+                        </ul>
                     </div>
-                    <p style="font-size: 15px; line-height: 1.8; opacity: 0.8; margin-bottom: 30px;">
-                        Empowering culinary enthusiasts with professional techniques and delicious recipes since 2016.
-                        Join our vibrant community and master the art of cooking.
-                    </p>
-                    <div class="footer_socail">
-                        <a href="#"
-                            style="background: #16A085; color: white; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s;"><i
-                                class="fa fa-facebook"></i></a>
-                        <a href="#"
-                            style="background: #16A085; color: white; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s;"><i
-                                class="fa fa-twitter"></i></a>
-                        <a href="#"
-                            style="background: #16A085; color: white; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 10px; transition: 0.3s;"><i
-                                class="fa fa-instagram"></i></a>
+
+                    <!-- Popular Courses Column -->
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                        <h4
+                            style="color: #fff; font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 10px; display: inline-block;">
+                            POPULAR COURSES <span
+                                style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #16A085;"></span>
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 12px;"><a href="#"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right" style="margin-right: 8px; color: #16A085;"></i>Baking
+                                    Fundamentals</a>
+                            </li>
+                            <li style="margin-bottom: 12px;"><a href="#"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right" style="margin-right: 8px; color: #16A085;"></i>Italian
+                                    Cuisine</a></li>
+                            <li style="margin-bottom: 12px;"><a href="#"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right" style="margin-right: 8px; color: #16A085;"></i>Pastry
+                                    Techniques</a></li>
+                            <li style="margin-bottom: 12px;"><a href="#"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right" style="margin-right: 8px; color: #16A085;"></i>Knife
+                                    Skills Mastery</a></li>
+                            <li style="margin-bottom: 12px;"><a href="#"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right" style="margin-right: 8px; color: #16A085;"></i>Gourmet
+                                    Desserts</a>
+                            </li>
+                            <li style="margin-bottom: 12px;"><a href="#"
+                                    style="color: #ccc; transition: 0.3s; text-decoration: none;"><i
+                                        class="fa fa-angle-right" style="margin-right: 8px; color: #16A085;"></i>Healthy
+                                    Cooking</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Info & Newsletter Column -->
+                    <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                        <h4
+                            style="color: #fff; font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 10px; display: inline-block;">
+                            CONTACT INFO <span
+                                style="position: absolute; bottom: 0; left: 0; width: 40px; height: 2px; background: #16A085;"></span>
+                        </h4>
+                        <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+                            <li style="margin-bottom: 15px; display: flex; align-items: flex-start;">
+                                <i class="fa fa-map-marker"
+                                    style="color: #16A085; margin-right: 12px; margin-top: 3px; font-size: 16px;"></i>
+                                <span style="color: #ccc; font-size: 14px; line-height: 1.6;">123 Culinary Avenue, Food
+                                    District, New York, NY 10001</span>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fa fa-phone" style="color: #16A085; margin-right: 12px; font-size: 16px;"></i>
+                                <a href="tel:+1234567890"
+                                    style="color: #ccc; text-decoration: none; font-size: 14px;">+1 (234) 567-890</a>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fa fa-envelope"
+                                    style="color: #16A085; margin-right: 12px; font-size: 16px;"></i>
+                                <a href="mailto:info@cookingschool.com"
+                                    style="color: #ccc; text-decoration: none; font-size: 14px;">info@cookingschool.com</a>
+                            </li>
+                            <li style="margin-bottom: 15px; display: flex; align-items: center;">
+                                <i class="fa fa-clock-o"
+                                    style="color: #16A085; margin-right: 12px; font-size: 16px;"></i>
+                                <span style="color: #ccc; font-size: 14px;">Mon - Sat: 9:00 AM - 6:00 PM</span>
+                            </li>
+                        </ul>
+
+                        <!-- Newsletter Signup -->
+                        <div style="margin-top: 25px;">
+                            <h5 style="color: #fff; font-weight: 600; margin-bottom: 15px; font-size: 16px;">Newsletter
+                            </h5>
+                            <p style="color: #ccc; font-size: 13px; margin-bottom: 15px;">Subscribe to get cooking tips
+                                & updates!</p>
+                            <form style="display: flex; gap: 8px;">
+                                <input type="email" placeholder="Your email"
+                                    style="flex: 1; padding: 10px 15px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: #fff; border-radius: 5px; font-size: 14px;">
+                                <button type="submit"
+                                    style="background: #16A085; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: 600;">
+                                    <i class="fa fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-sm-12 mb-4 text-md-right text-sm-center">
-                    <h4
-                        style="color: #fff; font-weight: 700; margin-bottom: 30px; position: relative; padding-bottom: 10px; display: inline-block;">
-                        QUICK LINKS <span
-                            style="position: absolute; bottom: 0; right: 0; width: 40px; height: 2px; background: #16A085;"></span>
-                    </h4>
-                    <ul style="list-style: none; padding: 0;">
-                        <li style="margin-bottom: 12px;"><a href="#home" style="color: #ccc; transition: 0.3s;">Home</a>
-                        </li>
-                        <li style="margin-bottom: 12px;"><a href="#recipes"
-                                style="color: #ccc; transition: 0.3s;">Recipes</a></li>
-                        <li style="margin-bottom: 12px;"><a href="#portfolio"
-                                style="color: #ccc; transition: 0.3s;">Gallery</a></li>
-                        <li style="margin-bottom: 12px;"><a href="#blog" style="color: #ccc; transition: 0.3s;">Blog</a>
-                        </li>
-                        <li style="margin-bottom: 12px;"><a href="#contact"
-                                style="color: #ccc; transition: 0.3s;">Contact</a>
-                        </li>
-                    </ul>
+                <hr style="border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; margin-bottom: 30px;">
+
+                <div class="row">
+                    <div class="col-md-6 col-sm-12 text-md-left text-center mb-3">
+                        <p style="font-size: 14px; color: #888; margin: 0;">&copy; 2026 Cooking School. All Rights
+                            Reserved.</p>
+                    </div>
+                    <div class="col-md-6 col-sm-12 text-md-right text-center">
+                        <p style="font-size: 14px; color: #888; margin: 0;">
+                            <a href="#" style="color: #16A085; text-decoration: none; margin: 0 10px;">Privacy
+                                Policy</a> |
+                            <a href="#" style="color: #16A085; text-decoration: none; margin: 0 10px;">Terms of
+                                Service</a> |
+                            <a href="#" style="color: #16A085; text-decoration: none; margin: 0 10px;">Cookie Policy</a>
+                        </p>
+                    </div>
                 </div>
             </div>
-            <hr style="border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; margin-bottom: 30px;">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <p style="font-size: 14px; color: #888;">&copy; 2026 Cooking School. All Rights Reserved. Crafted
-                        with passion by Cooking Experts.</p>
-                </div>
-            </div>
+        </section>
+
+
+
+        <!-- START SCROLL TO TOP  -->
+
+        <div class="scrollup">
+            <a href="#"><i class="fa fa-chevron-up"></i></a>
         </div>
-    </section>
+
+        <script src="assets/js/vendor/jquery-1.11.2.min.js"></script>
+        <script src="assets/js/vendor/bootstrap.min.js"></script>
+
+        <script src="assets/js/jquery.easypiechart.min.js"></script>
+        <script src="assets/js/jquery.mixitup.min.js"></script>
+        <script src="assets/js/jquery.easing.1.3.js"></script>
+        <script src="assets/css/skills/inview.min.js"></script>
+        <script src="assets/css/skills/progressbar.js"></script>
+        <script src="assets/css/skills/main.js"></script>
+
+        <!--This is link only for gmaps-->
+        <script src="http://maps.google.com/maps/api/js"></script>
+        <script src="assets/js/gmaps.min.js"></script>
+        <script>
+            var map = new GMaps({
+                el: '.ourmaps',
+                scrollwheel: false,
+                lat: -12.043333,
+                lng: -77.028333
+            });
+        </script>
 
 
 
-    <!-- START SCROLL TO TOP  -->
+        <script src="assets/js/plugins.js"></script>
+        <script src="assets/js/main.js"></script>
 
-    <div class="scrollup">
-        <a href="#"><i class="fa fa-chevron-up"></i></a>
-    </div>
+        <script>
+            // Theme Toggle Logic
+            const themeToggles = [document.getElementById('theme-toggle')];
+            const rtlToggles = [document.getElementById('rtl-toggle')];
+            const body = document.body;
+            const html = document.documentElement;
 
-    <script src="assets/js/vendor/jquery-1.11.2.min.js"></script>
-    <script src="assets/js/vendor/bootstrap.min.js"></script>
+            function updateThemeUI(isDark) {
+                themeToggles.forEach(btn => {
+                    if (!btn) return;
+                    const icon = btn.querySelector('i');
+                    const text = btn.querySelector('.theme-text');
+                    if (isDark) {
+                        if (icon) {
+                            icon.classList.remove('fa-moon-o');
+                            icon.classList.add('fa-sun-o');
+                        }
+                        if (text) text.textContent = 'Light Mode';
+                    } else {
+                        if (icon) {
+                            icon.classList.remove('fa-sun-o');
+                            icon.classList.add('fa-moon-o');
+                        }
+                        if (text) text.textContent = 'Dark Mode';
+                    }
+                });
+            }
 
-    <script src="assets/js/jquery.easypiechart.min.js"></script>
-    <script src="assets/js/jquery.mixitup.min.js"></script>
-    <script src="assets/js/jquery.easing.1.3.js"></script>
-    <script src="assets/css/skills/inview.min.js"></script>
-    <script src="assets/css/skills/progressbar.js"></script>
-    <script src="assets/css/skills/main.js"></script>
+            // Load saved theme
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            if (currentTheme === 'dark') {
+                body.classList.add('dark-theme');
+                updateThemeUI(true);
+            }
 
-    <!--This is link only for gmaps-->
-    <script src="http://maps.google.com/maps/api/js"></script>
-    <script src="assets/js/gmaps.min.js"></script>
-    <script>
-        var map = new GMaps({
-            el: '.ourmaps',
-            scrollwheel: false,
-            lat: -12.043333,
-            lng: -77.028333
-        });
-    </script>
+            // Load saved RTL
+            const currentRtl = localStorage.getItem('rtl') === 'true';
+            if (currentRtl) {
+                body.classList.add('rtl');
+                html.setAttribute('dir', 'rtl');
+            }
 
-
-
-    <script src="assets/js/plugins.js"></script>
-    <script src="assets/js/main.js"></script>
-
-    <script>
-        // Theme Toggle Logic
-        const themeToggles = [document.getElementById('theme-toggle')];
-        const rtlToggles = [document.getElementById('rtl-toggle')];
-        const body = document.body;
-        const html = document.documentElement;
-
-        function updateThemeUI(isDark) {
             themeToggles.forEach(btn => {
                 if (!btn) return;
-                const icon = btn.querySelector('i');
-                const text = btn.querySelector('.theme-text');
-                if (isDark) {
-                    if (icon) {
-                        icon.classList.remove('fa-moon-o');
-                        icon.classList.add('fa-sun-o');
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    body.classList.toggle('dark-theme');
+                    const isDark = body.classList.contains('dark-theme');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    updateThemeUI(isDark);
+                });
+            });
+
+            rtlToggles.forEach(btn => {
+                if (!btn) return;
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const isRtl = body.classList.toggle('rtl');
+                    if (isRtl) {
+                        html.setAttribute('dir', 'rtl');
+                    } else {
+                        html.removeAttribute('dir');
                     }
-                    if (text) text.textContent = 'Light Mode';
-                } else {
-                    if (icon) {
-                        icon.classList.remove('fa-sun-o');
-                        icon.classList.add('fa-moon-o');
-                    }
-                    if (text) text.textContent = 'Dark Mode';
-                }
+                    localStorage.setItem('rtl', isRtl);
+                });
             });
-        }
-
-        // Load saved theme
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        if (currentTheme === 'dark') {
-            body.classList.add('dark-theme');
-            updateThemeUI(true);
-        }
-
-        // Load saved RTL
-        const currentRtl = localStorage.getItem('rtl') === 'true';
-        if (currentRtl) {
-            body.classList.add('rtl');
-            html.setAttribute('dir', 'rtl');
-        }
-
-        themeToggles.forEach(btn => {
-            if (!btn) return;
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                body.classList.toggle('dark-theme');
-                const isDark = body.classList.contains('dark-theme');
-                localStorage.setItem('theme', isDark ? 'dark' : 'light');
-                updateThemeUI(isDark);
-            });
-        });
-
-        rtlToggles.forEach(btn => {
-            if (!btn) return;
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const isRtl = body.classList.toggle('rtl');
-                if (isRtl) {
-                    html.setAttribute('dir', 'rtl');
-                } else {
-                    html.removeAttribute('dir');
-                }
-                localStorage.setItem('rtl', isRtl);
-            });
-        });
-    </script>
+        </script>
 </body>
 
 </html>

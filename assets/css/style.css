@@ -6,8 +6,26 @@ Author URI: http://bootstrapthemes.co
    Author's custom styles
    ========================================================================== */
 :root {
-    --primary-color: #16A085;
+    /* Brand Identity - Single Source of Truth */
+    --brand-color: #16A085;
+    --brand-color-dark: #16A085;
+    /* Same as brand color to prevent hover variation */
+    /* Fixed filter to maintain specific green tone everywhere, normalized from black */
+    --brand-logo-filter: brightness(0) invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%) !important;
+
+    /* Typography Scale */
+    --font-primary: 'Roboto', sans-serif;
+    --brand-font-size: 24px;
+    --brand-font-weight: 700;
+
+    /* Logo Specs */
+    --brand-logo-height: 30px;
+    --brand-logo-spacing: 10px;
+
+    /* Legacy/Mapped Variables for backward compatibility but mapped to brand vars where appropriate */
+    --primary-color: var(--brand-color);
     --secondary-color: #D35400;
+    /* Leaving accent as orange/rust */
     --bg-color: #ffffff;
     --text-color: #797979;
     --heading-color: #34495E;
@@ -17,7 +35,6 @@ Author URI: http://bootstrapthemes.co
     --border-color: rgba(0, 0, 0, 0.08);
     --white: #ffffff;
     --nav-bg: #2C3E50;
-    /* Solid Dark Blue/Slate */
 }
 
 .dark-theme {
@@ -29,7 +46,48 @@ Author URI: http://bootstrapthemes.co
     --card-bg: #333333;
     --border-color: rgba(255, 255, 255, 0.1);
     --nav-bg: #000000;
-    /* Solid Black */
+}
+
+/* GLOBAL BRAND COMPONENT - Reusable across all pages */
+.global-brand-container {
+    display: flex;
+    align-items: center;
+    text-decoration: none !important;
+}
+
+.global-brand-logo {
+    height: var(--brand-logo-height);
+    margin-right: var(--brand-logo-spacing);
+    filter: var(--brand-logo-filter);
+    transition: transform 0.3s ease;
+    object-fit: contain;
+}
+
+.global-brand-text {
+    font-family: var(--font-primary);
+    font-size: var(--brand-font-size);
+    font-weight: var(--brand-font-weight);
+    color: var(--brand-color) !important;
+    /* Force brand color everywhere */
+    margin: 0;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: none;
+}
+
+/* Maintain only scale transform on hover, remove color variations */
+a.global-brand-container:hover .global-brand-logo {
+    transform: scale(1.05);
+}
+
+a.global-brand-container:hover .global-brand-text {
+    color: var(--brand-color) !important;
+}
+
+/* Mobile Responsiveness for Brand */
+@media (max-width: 768px) {
+    /* Keep consistent size or slightly adjust if needed, but user asked for match. 
+       24px is readable on mobile. */
 }
 
 html,
@@ -41,6 +99,7 @@ body {
     padding: 0;
     margin-left: 0;
     margin-right: 0;
+    overflow-x: hidden;
     font-family: 'Roboto', sans-serif;
     font-weight: 400;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -296,22 +355,19 @@ input[type="color"],
 
 h1,
 h2,
-h3 {
-    font-weight: 300;
-    margin: 0;
-}
-
+h3,
 h4,
-h5 {
-    font-weight: 300;
+h5,
+h6 {
+    font-family: var(--font-primary);
+    font-weight: 700;
     margin: 0;
-    line-height: 2rem;
 }
 
 h1 {
     font-size: 4.375rem;
     line-height: 5.5rem;
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--font-primary);
     font-weight: 700;
     color: #fff;
     text-transform: uppercase;
@@ -323,14 +379,14 @@ h2 {
     line-height: 3rem;
     margin-bottom: 35px;
     text-transform: uppercase;
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--font-primary);
     font-weight: 700;
 }
 
 h3 {
     font-size: 1.875rem;
     line-height: 2.5rem;
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--font-primary);
     font-weight: 700;
     margin-bottom: 35px;
     text-transform: uppercase;
@@ -346,8 +402,8 @@ h4 {
 h5 {
     font-size: 1.125rem;
     margin-bottom: 1rem;
-    color: #34495E;
-    font-family: 'Roboto', sans-serif;
+    color: var(--heading-color);
+    font-family: var(--font-primary);
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -381,15 +437,15 @@ p:last-child {
 }
 
 .colorstext {
-    color: #16A085;
+    color: var(--brand-color);
 }
 
 .coloricon i {
-    color: #16A085;
+    color: var(--brand-color);
 }
 
 .colorsbg {
-    background: #16A085;
+    background: var(--brand-color);
     color: #ffffff;
 }
 
@@ -521,14 +577,14 @@ Separator
     height: 2px;
     width: 30px;
     margin: 20px auto;
-    background: #16A085;
+    background: var(--brand-color);
 }
 
 .separator4 {
     height: 2px;
     width: 30px;
     margin: 20px 0px;
-    background: #16A085;
+    background: var(--brand-color);
 }
 
 /*section:nth-of-type(odd) {
@@ -551,8 +607,8 @@ Button
 .btn-primary.disabled,
 .btn-primary.disabled:hover {
     color: #ffffff;
-    background-color: #16A085;
-    border-color: #16A085;
+    background-color: var(--brand-color);
+    border-color: var(--brand-color);
 }
 
 
@@ -572,30 +628,31 @@ Button
     background-color: transparent;
     transition: .5s;
     border: 0px;
-
+    font-family: var(--font-primary);
+    font-weight: 700;
 }
 
 .btn:hover {
-    background-color: #1ABC9C;
+    background-color: var(--brand-color-dark);
     color: #fff;
     text-decoration: none;
 }
 
 .btn-primary {
     color: #fff;
-    background-color: #148F77;
+    background-color: var(--brand-color);
     border-color: #fff;
     transition: .5s;
 }
 
 .btn_news_color {
-    color: #16A085;
-    border-color: #16A085;
+    color: var(--brand-color);
+    border-color: var(--brand-color);
 }
 
 .btn-md {
-    border: 1px solid #16A085;
-    color: #16A085;
+    border: 1px solid var(--brand-color);
+    color: var(--brand-color);
 }
 
 
@@ -707,15 +764,18 @@ h1 span {
 /*for placeholder changes*/
 
 input::-webkit-input-placeholder {
-    color: #3bd3ba;
+    color: var(--brand-color);
+    opacity: 0.6;
 }
 
 input::-moz-placeholder {
-    color: #3bd3ba;
+    color: var(--brand-color);
+    opacity: 0.6;
 }
 
 input::-ms-input-placeholder {
-    color: #3bd3ba;
+    color: var(--brand-color);
+    opacity: 0.6;
 }
 
 /*for image bg*/
@@ -773,6 +833,7 @@ input::-ms-input-placeholder {
     background: transparent;
     padding-bottom: 15px;
     border-bottom: 3px solid #f1c40f;
+    transition: all 0.4s ease-in-out;
 }
 
 .main_menu_bg .navbar-nav>li>a {
@@ -781,6 +842,8 @@ input::-ms-input-placeholder {
     text-transform: uppercase;
     font-size: 0.875rem;
     color: #fff;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
 }
 
 .navbar-brand {
@@ -973,7 +1036,7 @@ input::-ms-input-placeholder {
 
 /*lessons section css*/
 .greenbackground {
-    background: #16A085;
+    background: #107361;
 }
 
 .choose {}
@@ -1203,22 +1266,40 @@ input::-ms-input-placeholder {
     background: #f1eee6;
 }
 
-.blog .main_blog_area {}
+.blog .main_blog_area {
+    padding: 100px 0;
+}
 
-.blog .main_blog_area .main_blog_content {}
+.blog .main_blog_area .main_blog_content {
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
 
 .blog .main_blog_area .main_blog_content ul.main_blog {
     width: 100%;
 }
 
+.blog .owl-stage {
+    display: flex !important;
+}
+
+.blog .owl-item {
+    display: flex !important;
+    height: auto !important;
+}
+
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content {
     background: var(--card-bg);
-    padding: 30px 20px;
+    padding: 40px 30px;
     width: 100%;
     border: 2px solid var(--primary-color);
-    border-radius: 10px;
-    margin-bottom: 20px;
+    border-radius: 12px;
     transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    height: 100%;
+    margin-bottom: 0;
 }
 
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content:hover {
@@ -1229,27 +1310,40 @@ input::-ms-input-placeholder {
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content h4 {
     color: #34495E;
     font-size: 1.125rem;
-
+    margin-bottom: 10px;
+    font-weight: 700;
 }
 
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content h6 {
     color: #c0bbad;
     font-size: 0.875rem;
-
+    margin-bottom: 20px;
 }
 
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content p {
     color: #797979;
     font-size: 0.875rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content .separator3 {
+    margin: 20px auto;
 }
 
 .blog .main_blog_area .main_blog_content ul.main_blog li.single_blog_content p.blog_love {
     color: var(--primary-color);
     font-weight: 700;
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+.blog .owl-nav {
+    margin-top: 50px !important;
 }
 
 .blog_btn {
-    margin-top: 50px;
+    margin-top: 60px;
 }
 
 .owl-theme .owl-nav [class*='owl-'] {
@@ -1285,18 +1379,21 @@ input::-ms-input-placeholder {
 .main_testimonial .head_title p {
     color: #ffffff;
     font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
 }
 
 blockquote footer,
 blockquote small,
 blockquote .small {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
 }
 
 .carousel-inner .item .impress {
-    font-size: 28px;
+    font-size: 32px;
     text-transform: uppercase;
     font-weight: 900;
     letter-spacing: 1px;
@@ -1731,6 +1828,45 @@ blockquote .small {
 
 .single_message_right_info li a i {
     padding-right: 5px;
+}
+
+/* Contact Social Icons Styling */
+.contact_social_icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(22, 160, 133, 0.1);
+    color: #16A085;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.contact_social_icon:hover {
+    background: #16A085;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(22, 160, 133, 0.3);
+    text-decoration: none;
+}
+
+.contact_social_icon.facebook:hover {
+    background: #3b5998;
+}
+
+.contact_social_icon.instagram:hover {
+    background: #e1306c;
+}
+
+.contact_social_icon.twitter:hover {
+    background: #1da1f2;
+}
+
+.contact_social_icon.linkedin:hover {
+    background: #0077b5;
 }
 
 /*maps section css*/
