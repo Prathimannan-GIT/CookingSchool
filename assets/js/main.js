@@ -12,22 +12,49 @@ jQuery(document).ready(function ($) {
      ---------------------------------------------*/
     function updateActiveNav() {
         var scrollPos = $(window).scrollTop();
-        var headerHeight = $('.navbar').outerHeight() + 20;
+        // Use new header element; fallback to 80px if not present
+        var headerEl = $('header.header');
+        var headerHeight = (headerEl.length ? headerEl.outerHeight() : 80) + 20;
 
-        $('.navbar-nav li a[href^="#"]').each(function () {
-            var currLink = $(this);
-            var refElement = $(currLink.attr("href"));
+        var activeSectionFound = false;
+        // Collect all unique section links (deduplicated by href)
+        var seen = {};
+        var links = [];
+        $('.navbar-nav li a[href^="#"], .header-center li a[href^="#"], .mobile-menu li a[href^="#"]').each(function () {
+            var href = $(this).attr('href');
+            if (!seen[href]) { seen[href] = true; links.push(href); }
+        });
 
+        // Find which section we're currently in (bottom-to-top scan for last match)
+        var currentSection = null;
+        for (var i = 0; i < links.length; i++) {
+            var refElement = $(links[i]);
             if (refElement.length) {
-                if (refElement.position().top - headerHeight <= scrollPos && refElement.position().top + refElement.height() > scrollPos) {
-                    $('.navbar-nav li').removeClass("active");
-                    currLink.parent().addClass("active");
+                var sectionTop = refElement.offset().top - headerHeight - 10;
+                if (scrollPos >= sectionTop) {
+                    currentSection = links[i];
                 }
             }
-        });
+        }
+
+        if (currentSection) {
+            $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+            $('a[href="' + currentSection + '"]').each(function () {
+                $(this).parent().addClass('active');
+            });
+            activeSectionFound = true;
+        }
+
+        // If nothing matched (top of page), activate Home
+        if (!activeSectionFound && scrollPos < 50) {
+            $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+            $('a[href="#home"]').each(function () {
+                $(this).parent().addClass('active');
+            });
+        }
     }
 
-    $('#bs-example-navbar-collapse-1').find('a[href*="#"]:not([href="#"])').click(function (e) {
+    $('.header-center, .mobile-menu, #bs-example-navbar-collapse-1').find('a[href*="#"]:not([href="#"])').click(function (e) {
         if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
             var target = $(this.hash);
             target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
@@ -36,12 +63,16 @@ jQuery(document).ready(function ($) {
                 e.preventDefault();
 
                 // Immediately set active state to avoid lag
-                $('.navbar-nav li').removeClass('active');
+                $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
                 $(this).parent().addClass('active');
 
                 $('html,body').animate({
                     scrollTop: (target.offset().top - 70)
                 }, 1000);
+
+                if ($('.hamburger').is(':visible') && $('.mobile-menu').hasClass('active')) {
+                    $('.hamburger').trigger('click');
+                }
 
                 if ($('.navbar-toggle').css('display') != 'none') {
                     $(this).parents('.container').find(".navbar-toggle").trigger("click");
@@ -58,15 +89,17 @@ jQuery(document).ready(function ($) {
     $(window).on('load hashchange', function () {
         var hash = window.location.hash;
         if (hash) {
-            var activeLink = $('.navbar-nav li a[href="' + hash + '"]');
+            var activeLink = $('.navbar-nav li a[href="' + hash + '"], .header-center li a[href="' + hash + '"], .mobile-menu li a[href="' + hash + '"]');
             if (activeLink.length) {
-                $('.navbar-nav li').removeClass('active');
+                $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
                 activeLink.parent().addClass('active');
             }
         } else {
             // Default to Home if no hash
-            $('.navbar-nav li').removeClass('active');
-            $('.navbar-nav li a[href="#home"]').parent().addClass('active');
+            $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+            // Try to set Home as active if it exists
+            var homeLink = $('.header-center li a[href="#home"], .navbar-nav li a[href="#home"], .mobile-menu li a[href="#home"]');
+            if (homeLink.length) homeLink.parent().addClass('active');
         }
         updateActiveNav();
     });

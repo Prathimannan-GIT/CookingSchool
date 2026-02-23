@@ -38,6 +38,9 @@
     <link rel="stylesheet" href="assets/css/footer-mobile.css" />
     <link rel="stylesheet" href="assets/css/footer-desktop.css" />
 
+    <!--New Responsive Header CSS-->
+    <link rel="stylesheet" href="assets/css/new-header.css" />
+
     <script src="assets/js/vendor/modernizr-2.8.3-respond-1.4.2.min.js"></script>
 </head>
 
@@ -46,101 +49,77 @@
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
 
-    <header id="main_menu" class="header navbar-fixed-top">
-        <div class="main_menu_bg">
-            <div class="container">
-                <div class="row">
-                    <div class="nave_menu">
-                        <nav class="navbar navbar-default" id="navmenu">
-                            <div class="container-fluid">
-                                <!-- Brand and toggle get grouped for better mobile display -->
-                                <div class="navbar-header">
-                                    <a class="navbar-brand global-brand-container" href="index.html">
-                                        <img src="assets/images/logo.png" class="global-brand-logo"
-                                            alt="Cooking School" />
-                                        <span class="global-brand-text">Cooking School</span>
-                                    </a>
-
-                                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
-                                        data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
-                                        <span class="sr-only">Toggle navigation</span>
-                                        <span class="icon-bar"></span>
-                                        <span class="icon-bar"></span>
-                                        <span class="icon-bar"></span>
-                                    </button>
-                                </div>
-
-                                <!-- Collect the nav links, forms, and other content for toggling -->
-
-
-
-                                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-
-                                    <ul class="nav navbar-nav navbar-right">
-                                        <li class="active"><a href="#home">Home</a></li>
-                                        <li><a href="#recipes">Recipes</a></li>
-                                        <li><a href="#portfolio">Gallery</a></li>
-                                        <li><a href="#about"> About us</a></li>
-                                        <li><a href="#blog">Blog</a></li>
-                                        <li><a href="#contact">Contact</a></li>
-                                        <li><a href="dashboard.html"
-                                                style="color: #16A085; font-weight: 700;">Dashboard</a></li>
-
-                                        <li class="dropdown">
-                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
-                                                aria-haspopup="true" aria-expanded="false">Settings <span
-                                                    class="caret"></span></a>
-                                            <ul class="dropdown-menu"
-                                                style="background-color: var(--nav-bg); min-width: 180px;">
-                                                <li>
-                                                    <a href="javascript:void(0)" id="theme-toggle"
-                                                        class="nav-toggle-link">
-                                                        <i class="fa fa-moon-o" style="margin-right: 10px;"></i>
-                                                        <span class="theme-text">Dark Mode</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="javascript:void(0)" id="rtl-toggle"
-                                                        class="nav-toggle-link">
-                                                        <i class="fa fa-align-right" style="margin-right: 10px;"></i>
-                                                        <span class="direction-text">RTL Layout</span>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-
-
-                                        <li>
-                                            <a href="#" data-toggle="dropdown" role="button" aria-haspopup="true"
-                                                aria-expanded="false">
-                                                <span class="fa fa-search"></span></a>
-                                            <ul class="dropdown-menu">
-                                                <li>
-                                                    <form class="navbar-form" role="search">
-                                                        <div class="form-group">
-                                                            <input type="text" class="form-control"
-                                                                placeholder="Search">
-                                                        </div>
-                                                    </form>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li><a href="login.html">Login</a></li>
-                                        <li><a href="register.html">Register</a></li>
-                                    </ul>
-
-
-                                </div>
-
-                            </div>
-                        </nav>
-                    </div>
-                </div>
-
-            </div>
-
+    <header class="header">
+        <div class="header-left">
+            <a href="index.html">
+                <img src="assets/images/logo.png" alt="Cooking School" />
+                Cooking School
+            </a>
         </div>
-    </header> <!--End of header -->
+        <div class="header-center">
+            <ul>
+                <li class="active"><a href="#home">Home</a></li>
+                <li><a href="#services">Recipes</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <a href="dashboard.html" class="btn-action btn-filled btn-dash-icon" title="Dashboard">
+                <i class="fa fa-th-large"></i>
+            </a>
+            <a href="login.html" class="btn-action btn-filled">Login</a>
+            <a href="register.html" class="btn-action btn-filled">Register</a>
+
+            <button id="theme-toggle" class="theme-toggle-btn" data-text="Theme Mode">
+                <i class="fa fa-moon-o"></i>
+                <span class="sr-only">Dark Mode</span>
+            </button>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="mobile-menu" id="mobile-menu">
+            <li class="active"><a href="#home">Home</a></li>
+            <li><a href="#services">Recipes</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <a href="dashboard.html" class="btn-action btn-filled btn-dash-icon" title="Dashboard">
+                    <i class="fa fa-th-large"></i>
+                </a>
+            </li>
+            <li><a href="login.html" class="btn-action btn-filled">Login</a></li>
+            <li><a href="register.html" class="btn-action btn-filled">Register</a></li>
+            <li>
+                <button id="theme-toggle-mobile" class="theme-toggle-btn mobile" data-text="Theme Mode">
+                    <i class="fa fa-moon-o"></i>
+                </button>
+            </li>
+        </ul>
+    </header>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking links
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+    </script>
 
 
 
@@ -151,39 +130,19 @@
             <div class="container">
                 <div class="row">
                     <div class="col-sm-12 ">
-                        <div class="main_home_slider">
                             <div class="single_home_slider">
                                 <div class="main_home wow fadeInUp" data-wow-duration="700ms">
-                                    <h1>COOKING SCHOOL FREE LEARNING HUB</h1>
-                                    <p class="subtitle">graphicsdrawer.com</p>
+                                    <h1>MASTER THE ART OF CULINARY EXCELLENCE</h1>
+                                    <p class="subtitle">Elevate Your Passion into Professional Mastery</p>
 
                                     <div class="home_btn">
-                                        <a href="" class="btn btn-primary">LEARN MORE</a>
+                                        <a href="#about" class="btn btn-primary btn-lg">EXPLORE COURSES</a>
                                     </div>
 
                                 </div>
                             </div>
-                            <div class="single_home_slider">
-                                <div class="main_home wow fadeInUp" data-wow-duration="700ms">
-                                    <h1>COOKING SCHOOL FREE PSD TEMPLATE</h1>
-                                    <p class="subtitle">graphicsdrawer.com</p>
-
-                                    <div class="home_btn">
-                                        <a href="" class="btn btn-primary">LEARN MORE</a>
-                                    </div>
-
-                                </div>
-                            </div>
-                            <div class="single_home_slider">
-                                <div class="main_home wow fadeInUp" data-wow-duration="700ms">
-                                    <h1>COOKING SCHOOL FREE PSD TEMPLATE</h1>
-                                    <p class="subtitle">graphicsdrawer.com</p>
-
-                                    <div class="home_btn">
-                                        <a href="" class="btn btn-primary">LEARN MORE</a>
-                                    </div>
-
-                                </div>
+                           
+                                
                             </div>
                         </div>
                     </div>
@@ -204,42 +163,47 @@
                             <div class="single_service">
                                 <div class="single_service_icon">
                                     <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80"
-                                        alt="Hamburger Workshop"
-                                        style="height: 150px; width: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #16A085; padding: 5px; margin-bottom: 20px;" />
+                                        alt="Hamburger Workshop" />
                                 </div>
-                                <h3 style="font-weight: 700; margin-top: 15px;">HAMBURGERS</h3>
-                                <p style="padding: 0 15px;">Master the science of the perfect gourmet burger. From
-                                    artisanal bun
-                                    selection to professional meat grinding techniques, our hands-on workshops transform
-                                    your home cooking into a chef-grade experience.</p>
+                                <div class="card-content">
+                                    <h3>HAMBURGERS</h3>
+                                    <p>Master the science of the perfect gourmet burger. From
+                                        artisanal bun
+                                        selection to professional meat grinding techniques, our hands-on workshops
+                                        transform
+                                        your home cooking into a chef-grade experience.</p>
+                                </div>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="single_service">
                                 <div class="single_service_icon">
                                     <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80"
-                                        alt="Baking Classes"
-                                        style="height: 150px; width: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #16A085; padding: 5px; margin-bottom: 20px;" />
+                                        alt="Baking Classes" />
                                 </div>
-                                <h3 style="font-weight: 700; margin-top: 15px;">MUFFINS</h3>
-                                <p style="padding: 0 15px;">Delve into the art of professional pastry and baking. Learn
-                                    the
-                                    secrets of perfect crumb structure and flavor infusion for muffins, cupcakes, and
-                                    delicate desserts in our comprehensive baking labs.</p>
+                                <div class="card-content">
+                                    <h3>MUFFINS</h3>
+                                    <p>Delve into the art of professional pastry and baking. Learn
+                                        the
+                                        secrets of perfect crumb structure and flavor infusion for muffins, cupcakes,
+                                        and
+                                        delicate desserts in our comprehensive baking labs.</p>
+                                </div>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="single_service">
                                 <div class="single_service_icon">
                                     <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400&q=80"
-                                        alt="Spices Mastery"
-                                        style="height: 150px; width: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #16A085; padding: 5px; margin-bottom: 20px;" />
+                                        alt="Spices Mastery" />
                                 </div>
-                                <h3 style="font-weight: 700; margin-top: 15px;">SALT AND PEPPER</h3>
-                                <p style="padding: 0 15px;">Unlock the power of seasoning and spice architecture. This
-                                    course
-                                    focuses on the foundational techniques of flavor balancing, teaching you how to
-                                    elevate simple ingredients into sophisticated culinary works of art.</p>
+                                <div class="card-content">
+                                    <h3>SALT AND PEPPER</h3>
+                                    <p>Unlock the power of seasoning and spice architecture. This
+                                        course
+                                        focuses on the foundational techniques of flavor balancing, teaching you how to
+                                        elevate simple ingredients into sophisticated culinary works of art.</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -424,55 +388,47 @@
 
         <section id="recipes" class="recipes sections lightbg">
             <div class="container">
-                <div class="row">
-                    <div class="head_title text-center">
-                        <h2>POPULAR RECIPES</h2>
-                        <div class="separator"></div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="recipe_card dashboard-card"
-                            style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
-                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="Recipe 1" style="width: 100%; height: 200px; object-fit: cover;">
-                            <div style="padding: 20px;">
-                                <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Healthy Avocado Salad</h3>
-                                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong>
-                                    Avocado,
-                                    Spinach, Tomato, Olive Oil, Lemon.</p>
-                                <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Chop veggies 2. Mix oil and
-                                    lemon
-                                    3. Toss everything together.</p>
-                            </div>
+                <div class="head_title text-center">
+                    <h2>POPULAR RECIPES</h2>
+                    <div class="separator"></div>
+                </div>
+                <div class="recipes-grid">
+                    <div class="recipe_card">
+                        <img src="https://www.lisashealthykitchen.com/wp-content/uploads/Cucumber-Avocado-Salad-with-Feta-Cheese-and-Walnuts-Recipe.jpg"
+                            alt="Recipe 1">
+                        <div class="card-content">
+                            <h3>Healthy Avocado Salad</h3>
+                            <p><strong>Ingredients:</strong> Avocado, Spinach, Tomato, Olive Oil, Lemon.</p>
+                            <p><strong>Steps:</strong> 1. Chop veggies 2. Mix oil and lemon 3. Toss everything together.
+                            </p>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="recipe_card dashboard-card"
-                            style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
-                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="Recipe 2" style="width: 100%; height: 200px; object-fit: cover;">
-                            <div style="padding: 20px;">
-                                <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Homemade Margherita Pizza</h3>
-                                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Pizza
-                                    dough, Tomato sauce, Mozzarella, Basil.</p>
-                                <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Spread sauce 2. Add cheese 3.
-                                    Bake
-                                    at 450°F for 12 mins.</p>
-                            </div>
+                    <div class="recipe_card">
+                        <img src="https://www.micaelaskitchen.com/wp-content/uploads/2023/01/pizza-margherita-fatta-in-casa-1.jpg"
+                            alt="Recipe 2">
+                        <div class="card-content">
+                            <h3>Homemade Margherita Pizza</h3>
+                            <p><strong>Ingredients:</strong> Pizza dough, Tomato sauce, Mozzarella, Basil.</p>
+                            <p><strong>Steps:</strong> 1. Spread sauce 2. Add cheese 3. Bake at 450°F for 12 mins.</p>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="recipe_card dashboard-card"
-                            style="padding: 0; overflow: hidden; border: 1px solid #ddd; border-top: 5px solid #16A085;">
-                            <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                                alt="Recipe 3" style="width: 100%; height: 200px; object-fit: cover;">
-                            <div style="padding: 20px;">
-                                <h3 style="font-size: 1.2rem; margin-bottom: 15px;">Grilled Salmon Steak</h3>
-                                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Ingredients:</strong> Salmon
-                                    fillet, Asparagus, Herbs, Butter.</p>
-                                <p style="font-size: 0.85rem;"><strong>Steps:</strong> 1. Season salmon 2. Grill for 4
-                                    mins
-                                    each side 3. Serve with asparagus.</p>
-                            </div>
+                    <div class="recipe_card">
+                        <img src="https://blog-content.omahasteaks.com/wp-content/uploads/2022/06/blogwp_wild-salmon-fillets-with-grilled-pineapple-scaled-1.jpg"
+                            alt="Recipe 3">
+                        <div class="card-content">
+                            <h3>Grilled Salmon Steak</h3>
+                            <p><strong>Ingredients:</strong> Salmon fillet, Asparagus, Herbs, Butter.</p>
+                            <p><strong>Steps:</strong> 1. Season salmon 2. Grill for 4 mins each side 3. Serve with
+                                asparagus.</p>
+                        </div>
+                    </div>
+                    <div class="recipe_card">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Recipe 4">
+                        <div class="card-content">
+                            <h3>Rainbow Vegetable Bowl</h3>
+                            <p><strong>Ingredients:</strong> Quinoa, Bell Peppers, Chickpeas, Tahini, Cucumber.</p>
+                            <p><strong>Steps:</strong> 1. Cook quinoa 2. Roast veggies 3. Drizzle tahini and serve.</p>
                         </div>
                     </div>
                 </div>
@@ -498,7 +454,7 @@
 
                             <div class="single_sewsletter_content">
                                 <div class="row">
-                                    <div class="col-sm-8 col-sm-offset-2 text-center">
+                                    <div class="col-sm-12 text-center">
                                         <form class="subscription-form">
                                             <input type="text" class="form-control" name="name" placeholder="Full Name"
                                                 required="">
@@ -530,7 +486,7 @@
 
 
                             <!-- bar 1 -->
-                            <div class="col-sm-8 col-sm-offset-4">
+                            <div class="col-sm-12">
                                 <div class="single_about_right_content">
                                     <div class="demo4">
                                         <div class="right_single_about_skill">
@@ -641,7 +597,7 @@
         <section id="blog" class="blog">
             <div class="container">
                 <div class="row">
-                    <div class="col-sm-10 col-sm-offset-1">
+                    <div class="col-sm-12">
                         <div class="main_blog_area text-center sections">
                             <div class="head_title">
                                 <h2>LATEST FROM BLOG</h2>
@@ -792,7 +748,7 @@
                                     <div class="item">
                                         <blockquote>
                                             <div class="row">
-                                                <div class="col-sm-8 col-sm-offset-2">
+                                                <div class="col-sm-12">
                                                     <p class="impress">IMPRESSED ABOUT OUR THEME?</p>
                                                     <div class="whiseparator"></div>
                                                     <small>Someone famous</small>
@@ -804,7 +760,7 @@
                                     <div class="item">
                                         <blockquote>
                                             <div class="row">
-                                                <div class="col-sm-8 col-sm-offset-2">
+                                                <div class="col-sm-12">
                                                     <p class="impress">IMPRESSED ABOUT OUR THEME?</p>
                                                     <div class="whiseparator"></div>
                                                     <small>Someone famous</small>
@@ -873,140 +829,137 @@
 
         <section id="contact" class="contact sections">
             <div class="container">
-                <div class="row">
-                    <div class="head_title text-center">
-                        <h2>GET IN TOUCH</h2>
-                        <div class="separator"></div>
-                    </div>
+                <div class="head_title text-center">
+                    <h2>GET IN TOUCH</h2>
+                    <div class="separator"></div>
+                </div>
 
-                    <div class="main_contact">
-                        <div class="row">
-                            <!-- Contact Form -->
-                            <div class="col-md-7 col-sm-12">
-                                <div class="contact_form_area">
-                                    <form id="contact_form" class="dashboard-card"
-                                        style="padding: 40px; border-top: 5px solid #16A085;">
-                                        <div class="row">
-                                            <div class="col-sm-6">
-                                                <div class="form-group">
-                                                    <input type="text" class="form-control" name="name"
-                                                        style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
-                                                        placeholder="Your Name" required>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <div class="form-group">
-                                                    <input type="email" class="form-control" name="email"
-                                                        style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
-                                                        placeholder="Your Email" required>
-                                                </div>
+                <div class="main_contact">
+                    <div class="row">
+                        <!-- Contact Form -->
+                        <div class="col-md-7 col-sm-12">
+                            <div class="contact_form_area">
+                                <form id="contact_form" class="dashboard-card"
+                                    style="padding: 40px; border-top: 5px solid #16A085;">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" name="name"
+                                                    style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                                    placeholder="Your Name" required>
                                             </div>
                                         </div>
-                                        <div class="form-group">
-                                            <input type="text" class="form-control" name="subject"
-                                                style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
-                                                placeholder="Subject" required>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="email" class="form-control" name="email"
+                                                    style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                                    placeholder="Your Email" required>
+                                            </div>
                                         </div>
-                                        <div class="form-group">
-                                            <textarea class="form-control" name="message"
-                                                style="width: 100%; height: 160px; border: 1px solid #ddd; background: #fff; color: #333; border-radius: 10px; padding: 15px;"
-                                                placeholder="Message" required></textarea>
-                                        </div>
-                                        <div class="text-center" style="margin-top: 30px;">
-                                            <button type="submit" class="btn btn-primary"
-                                                style="padding: 12px 30px;">SEND
-                                                MESSAGE</button>
-                                        </div>
-                                    </form>
-                                </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" name="subject"
+                                            style="width: 100%; border: 1px solid #ddd; background: #fff; color: #333; height: 50px;"
+                                            placeholder="Subject" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <textarea class="form-control" name="message"
+                                            style="width: 100%; height: 160px; border: 1px solid #ddd; background: #fff; color: #333; border-radius: 10px; padding: 15px;"
+                                            placeholder="Message" required></textarea>
+                                    </div>
+                                    <div class="text-center" style="margin-top: 30px;">
+                                        <button type="submit" class="btn btn-primary"
+                                            style="padding: 12px 30px;">SEND
+                                            MESSAGE</button>
+                                    </div>
+                                </form>
                             </div>
+                        </div>
 
-                            <!-- Contact Info & Map -->
-                            <div class="col-md-5 col-sm-12">
-                                <div class="contact_details_area" style="padding: 20px 0;">
-                                    <div class="single_message_right_info"
-                                        style="background: var(--card-bg); border: 1px solid rgba(22, 160, 133, 0.2); border-radius: 12px;">
-                                        <h4
-                                            style="color: #34495E; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center;">
-                                            <span
-                                                style="width: 5px; height: 20px; background: #16A085; display: inline-block; margin-right: 10px; border-radius: 2px;"></span>
-                                            Business Details
-                                        </h4>
-                                        <ul style="list-style: none; padding: 0;">
-                                            <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                        <!-- Contact Info & Map -->
+                        <div class="col-md-5 col-sm-12">
+                            <div class="contact_details_area" style="padding: 0;">
+                                <div class="single_message_right_info"
+                                    style="background: #fff; border: 1px solid rgba(22, 160, 133, 0.2); border-radius: 12px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                                    <h4
+                                        style="color: #34495E; font-weight: 700; margin-bottom: 25px; display: flex; align-items: center; text-align: left;">
+                                        <span
+                                            style="width: 5px; height: 20px; background: #16A085; display: inline-block; margin-right: 15px; border-radius: 2px;"></span>
+                                        Business Details
+                                    </h4>
+                                    <ul style="list-style: none; padding: 0; text-align: left;">
+                                        <li style="margin-bottom: 25px; display: block; text-align: left;">
+                                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
                                                 <div
-                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px; flex-shrink: 0;">
                                                     <i class="fa fa-map-marker"
                                                         style="color: #16A085; font-size: 20px;"></i>
                                                 </div>
-                                                <div>
-                                                    <h5
-                                                        style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
-                                                        Address</h5>
-                                                    <p style="margin: 0; color: #797979; font-size: 14px;">123 Culinary
-                                                        Ave,
-                                                        Foodie City, FC 12345</p>
-                                                </div>
-                                            </li>
-                                            <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                                <h5
+                                                    style="margin: 0; font-weight: 700; color: #34495E; text-align: left;">
+                                                    Address</h5>
+                                            </div>
+                                            <p style="margin: 0; color: #797979; font-size: 14px; text-align: left; margin-left: 60px;">
+                                                123 Culinary Ave, Foodie City, FC 12345</p>
+                                        </li>
+                                        <li style="margin-bottom: 25px; display: block; text-align: left;">
+                                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
                                                 <div
-                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px; flex-shrink: 0;">
                                                     <i class="fa fa-phone" style="color: #16A085; font-size: 20px;"></i>
                                                 </div>
-                                                <div>
-                                                    <h5
-                                                        style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
-                                                        Phone</h5>
-                                                    <p style="margin: 0; color: #797979; font-size: 14px;">+01 234 567
-                                                        8901
-                                                    </p>
-                                                </div>
-                                            </li>
-                                            <li style="margin-bottom: 25px; display: flex; align-items: flex-start;">
+                                                <h5
+                                                    style="margin: 0; font-weight: 700; color: #34495E; text-align: left;">
+                                                    Phone</h5>
+                                            </div>
+                                            <p style="margin: 0; color: #797979; font-size: 14px; text-align: left; margin-left: 60px;">
+                                                +01 234 567 8901 , 827057890 +9145</p>
+                                        </li>
+                                        <li style="margin-bottom: 25px; display: block; text-align: left;">
+                                            <div style="display: flex; align-items: center; margin-bottom: 10px;">
                                                 <div
-                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px;">
+                                                    style="background: rgba(22, 160, 133, 0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-right: 15px; flex-shrink: 0;">
                                                     <i class="fa fa-envelope"
                                                         style="color: #16A085; font-size: 20px;"></i>
                                                 </div>
-                                                <div>
-                                                    <h5
-                                                        style="margin: 0; font-weight: 700; color: #34495E; margin-bottom: 5px;">
-                                                        Email</h5>
-                                                    <p style="margin: 0; color: #797979; font-size: 14px;">
-                                                        info@cookingschool.com</p>
-                                                </div>
-                                            </li>
-                                        </ul>
-
-                                        <!-- Social Media Icons -->
-                                        <div class="contact_socials"
-                                            style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(22, 160, 133, 0.1);">
-                                            <h5
-                                                style="color: #34495E; font-weight: 700; margin-bottom: 15px; font-size: 15px;">
-                                                Follow Us</h5>
-                                            <div class="social_icons_list" style="display: flex; gap: 12px;">
-                                                <a href="#" class="contact_social_icon facebook" title="Facebook">
-                                                    <i class="fa fa-facebook"></i>
-                                                </a>
-                                                <a href="#" class="contact_social_icon instagram" title="Instagram">
-                                                    <i class="fa fa-instagram"></i>
-                                                </a>
-                                                <a href="#" class="contact_social_icon twitter" title="Twitter">
-                                                    <i class="fa fa-twitter"></i>
-                                                </a>
-                                                <a href="#" class="contact_social_icon linkedin" title="LinkedIn">
-                                                    <i class="fa fa-linkedin"></i>
-                                                </a>
+                                                <h5
+                                                    style="margin: 0; font-weight: 700; color: #34495E; text-align: left;">
+                                                    Email</h5>
                                             </div>
+                                            <p style="margin: 0; color: #797979; font-size: 14px; text-align: left; margin-left: 60px;">
+                                                info@cookingschool.com , OFFICIAL mailId</p>
+                                        </li>
+                                    </ul>
+
+                                    <!-- Social Media Icons -->
+                                    <div class="contact_socials"
+                                        style="margin-top: 30px; padding-top: 25px; border-top: 1px solid rgba(22, 160, 133, 0.1);">
+                                        <h5
+                                            style="color: #34495E; font-weight: 700; margin-bottom: 15px; font-size: 15px; text-align: left;">
+                                            Follow Us</h5>
+                                        <div class="social_icons_list"
+                                            style="display: flex; gap: 15px; justify-content: flex-start;">
+                                            <a href="#" class="contact_social_icon facebook" title="Facebook">
+                                                <i class="fa fa-facebook"></i>
+                                            </a>
+                                            <a href="#" class="contact_social_icon instagram" title="Instagram">
+                                                <i class="fa fa-instagram"></i>
+                                            </a>
+                                            <a href="#" class="contact_social_icon twitter" title="Twitter">
+                                                <i class="fa fa-twitter"></i>
+                                            </a>
+                                            <a href="#" class="contact_social_icon linkedin" title="LinkedIn">
+                                                <i class="fa fa-linkedin"></i>
+                                            </a>
                                         </div>
                                     </div>
-                                    <div class="map_area"
-                                        style="margin-top: 30px; height: 250px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(22, 160, 133, 0.2);">
-                                        <iframe
-                                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.25280821886!2d-74.1197637392434!3d40.69740344223377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2suk!4v1645000000000!5m2!1sen!2suk"
-                                            width="100%" height="100%" style="border:0;" allowfullscreen=""
-                                            loading="lazy"></iframe>
-                                    </div>
+                                </div>
+                                <div class="map_area"
+                                    style="margin: 40px auto 0; height: 350px; width: 100%; max-width: 600px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(22, 160, 133, 0.3); box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                                    <iframe
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.25280821886!2d-74.00369368400567!3d40.71312937933039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316bb7aa3b%3A0x4e3b3b3b3b3b3b3b!2sOne%20World%20Trade%20Center!5e0!3m2!1sen!2sus!4v1234567890"
+                                        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+                                    </iframe>
                                 </div>
                             </div>
                         </div>
@@ -1228,7 +1181,10 @@
 
         <script>
             // Theme Toggle Logic
-            const themeToggles = [document.getElementById('theme-toggle')];
+            const themeToggles = [
+                document.getElementById('theme-toggle'),
+                document.getElementById('theme-toggle-mobile')
+            ].filter(el => el !== null);
             const rtlToggles = [document.getElementById('rtl-toggle')];
             const body = document.body;
             const html = document.documentElement;
@@ -1244,12 +1200,14 @@
                             icon.classList.add('fa-sun-o');
                         }
                         if (text) text.textContent = 'Light Mode';
+                        btn.setAttribute('data-text', 'Light Mode');
                     } else {
                         if (icon) {
                             icon.classList.remove('fa-sun-o');
                             icon.classList.add('fa-moon-o');
                         }
                         if (text) text.textContent = 'Dark Mode';
+                        btn.setAttribute('data-text', 'Dark Mode');
                     }
                 });
             }
@@ -1259,6 +1217,8 @@
             if (currentTheme === 'dark') {
                 body.classList.add('dark-theme');
                 updateThemeUI(true);
+            } else {
+                updateThemeUI(false);
             }
 
             // Load saved RTL

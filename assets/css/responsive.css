@@ -282,6 +282,102 @@ Author URI: http://www.bootstrapthemes.co
         line-height: 2.8rem;
     }
 
+    /* Hero section mobile fixes */
+    .home {
+        min-height: 100vh;
+        position: relative;
+    }
+
+    .home .overlay {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .main_home_slider {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .single_home_slider {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .main_home {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .main_home h1 {
+        font-size: 1.8rem;
+        line-height: 2.2rem;
+        margin-bottom: 15px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main_home p.subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        line-height: 1.4;
+    }
+
+    .home_btn {
+        margin-top: 20px;
+    }
+
+    .home_btn .btn {
+        font-size: 0.9rem;
+        padding: 12px 20px;
+        margin: 5px;
+    }
+
+    /* Counter section mobile fixes */
+    .single_left_counter_bg {
+        float: none;
+        max-width: 100%;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .counter .main_counter .single_counter_left {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .counter .main_counter .single_counter_left h2 {
+        font-size: 1.5rem;
+        line-height: 1.8rem;
+        padding: 15px 20px;
+        margin-bottom: 10px;
+    }
+
+    .counter .single_counter_right_area .single_counter_right {
+        margin-bottom: 30px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .counter .single_counter_right_area .single_counter_right h2.statistic-counter {
+        font-size: 1.8rem;
+        padding: 10px 15px;
+    }
+
+    .counter .single_counter_right_area .single_counter_right p {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+
     .main_blog_area .main_blog_content ul.main_blog {
         padding: 0;
         margin: 0;
@@ -459,6 +555,18 @@ Author URI: http://www.bootstrapthemes.co
 
     .whiseparator {
         margin: 20px auto !important;
+    }
+
+    /* ── Recipes Grid Mobile Fix (360x800 and similar) ── */
+    .recipes-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .recipe_card {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
     }
 }
 
@@ -719,5 +827,34 @@ Author URI: http://www.bootstrapthemes.co
 
     h3 {
         font-size: 1.6rem !important;
+    }
+
+    /* ── Popular Recipes Section ── */
+    #recipes .row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    #recipes .col-md-4 {
+        width: 100% !important;
+        float: none !important;
+        padding: 0 !important;
+        margin-bottom: 30px !important;
+    }
+
+    #recipes .col-md-4:last-child {
+        margin-bottom: 0 !important;
+    }
+
+    #recipes .recipe_card {
+        width: 100% !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+
+    #recipes .head_title {
+        width: 100% !important;
+        padding: 0 !important;
     }
 }

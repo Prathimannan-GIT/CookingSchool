@@ -7,20 +7,100 @@ jQuery(document).ready(function ($) {
     /*---------------------------------------------*
      * Mobile menu
      ---------------------------------------------*/
-    $('#bs-example-navbar-collapse-1').find('a[href*=#]:not([href=#])').click(function () {
+    /*---------------------------------------------*
+     * Navbar Active State and Smooth Scroll
+     ---------------------------------------------*/
+    function updateActiveNav() {
+        var scrollPos = $(window).scrollTop();
+        // Use new header element; fallback to 80px if not present
+        var headerEl = $('header.header');
+        var headerHeight = (headerEl.length ? headerEl.outerHeight() : 80) + 20;
+
+        var activeSectionFound = false;
+        // Collect all unique section links (deduplicated by href)
+        var seen = {};
+        var links = [];
+        $('.navbar-nav li a[href^="#"], .header-center li a[href^="#"], .mobile-menu li a[href^="#"]').each(function () {
+            var href = $(this).attr('href');
+            if (!seen[href]) { seen[href] = true; links.push(href); }
+        });
+
+        // Find which section we're currently in (bottom-to-top scan for last match)
+        var currentSection = null;
+        for (var i = 0; i < links.length; i++) {
+            var refElement = $(links[i]);
+            if (refElement.length) {
+                var sectionTop = refElement.offset().top - headerHeight - 10;
+                if (scrollPos >= sectionTop) {
+                    currentSection = links[i];
+                }
+            }
+        }
+
+        if (currentSection) {
+            $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+            $('a[href="' + currentSection + '"]').each(function () {
+                $(this).parent().addClass('active');
+            });
+            activeSectionFound = true;
+        }
+
+        // If nothing matched (top of page), activate Home 2
+        if (!activeSectionFound && scrollPos < 50) {
+            $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+            $('a[href="#home"]').each(function () {
+                $(this).parent().addClass('active');
+            });
+        }
+    }
+
+    $('.header-center, .mobile-menu, #bs-example-navbar-collapse-1').find('a[href*="#"]:not([href="#"])').click(function (e) {
         if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
             var target = $(this.hash);
             target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+
             if (target.length) {
+                e.preventDefault();
+
+                // Immediately set active state to avoid lag
+                $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+                $(this).parent().addClass('active');
+
                 $('html,body').animate({
-                    scrollTop: (target.offset().top - 40)
+                    scrollTop: (target.offset().top - 70)
                 }, 1000);
+
+                if ($('.hamburger').is(':visible') && $('.mobile-menu').hasClass('active')) {
+                    $('.hamburger').trigger('click');
+                }
+
                 if ($('.navbar-toggle').css('display') != 'none') {
                     $(this).parents('.container').find(".navbar-toggle").trigger("click");
                 }
                 return false;
             }
         }
+    });
+
+    // Update active nav on scroll
+    $(window).on('scroll', updateActiveNav);
+
+    // Initial sync on load and hash change
+    $(window).on('load hashchange', function () {
+        var hash = window.location.hash;
+        if (hash) {
+            var activeLink = $('.navbar-nav li a[href="' + hash + '"], .header-center li a[href="' + hash + '"], .mobile-menu li a[href="' + hash + '"]');
+            if (activeLink.length) {
+                $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+                activeLink.parent().addClass('active');
+            }
+        } else {
+            // Default to Home 2 if no hash
+            $('.navbar-nav li, .header-center li, .mobile-menu li').removeClass('active');
+            var homeLink = $('.header-center li a[href="#home"], .navbar-nav li a[href="#home"], .mobile-menu li a[href="#home"]');
+            if (homeLink.length) homeLink.parent().addClass('active');
+        }
+        updateActiveNav();
     });
 
 
@@ -129,18 +209,18 @@ jQuery(document).ready(function ($) {
 
 
 
-//	$('.chart').easyPieChart({
-//		animate: 2000,
-//           scaleColor: false,
-//            lineWidth: 10,
-//            lineCap: 'square',
-//            size: 130,
-//            trackColor: false,
-//           barColor: '#498af3',
-//            onStep: function (from, to, percent) {
-//                $(this.el).find('.percent').text(Math.round(percent));
-//            }
-//	});
+    //	$('.chart').easyPieChart({
+    //		animate: 2000,
+    //           scaleColor: false,
+    //            lineWidth: 10,
+    //            lineCap: 'square',
+    //            size: 130,
+    //            trackColor: false,
+    //           barColor: '#498af3',
+    //            onStep: function (from, to, percent) {
+    //                $(this.el).find('.percent').text(Math.round(percent));
+    //            }
+    //	});
 
 
 
@@ -152,7 +232,7 @@ jQuery(document).ready(function ($) {
 
 
 
-// main-menu-scroll
+    // main-menu-scroll
 
     jQuery(window).scroll(function () {
         var top = jQuery(document).scrollTop();
@@ -166,7 +246,7 @@ jQuery(document).ready(function ($) {
         }
     });
 
-// scroll Up
+    // scroll Up
 
     $(window).scroll(function () {
         if ($(this).scrollTop() > 600) {
@@ -176,13 +256,13 @@ jQuery(document).ready(function ($) {
         }
     });
     $('.scrollup').click(function () {
-        $("html, body").animate({scrollTop: 0}, 1000);
+        $("html, body").animate({ scrollTop: 0 }, 1000);
         return false;
     });
 
 
 
-//    $('#menu').slicknav();
+    //    $('#menu').slicknav();
 
     $('#mixcontent').mixItUp({
         animation: {
@@ -211,8 +291,8 @@ $(document).on("scroll", function () {
     }
 });
 
-$(document).on('click','.navbar-collapse.in',function(e) {
-    if( $(e.target).is('a') ) {
+$(document).on('click', '.navbar-collapse.in', function (e) {
+    if ($(e.target).is('a')) {
         $(this).collapse('hide');
     }
 });
