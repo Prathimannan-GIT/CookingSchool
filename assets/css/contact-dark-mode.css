@@ -1,0 +1,41 @@
+/* ========================================
+   CONTACT PAGE DARK MODE FIXES
+   ======================================== */
+
+/* Get In Touch Section - Business Details Dark Mode Fixes */
+body.dark-theme .single_message_right_info h4 {
+    color: #fff !important;
+}
+
+body.dark-theme .single_message_right_info h5 {
+    color: #fff !important;
+}
+
+body.dark-theme .single_message_right_info p {
+    color: #ccc !important;
+}
+
+/* Social Icons Centering in Business Details */
+body.dark-theme .contact_socials .social_icons_list {
+    justify-content: center !important;
+}
+
+/* Override inline styles for specific text elements */
+body.dark-theme .single_message_right_info h4[style*="Business Details"],
+body.dark-theme .single_message_right_info h5[style*="Address"],
+body.dark-theme .single_message_right_info h5[style*="Phone"],
+body.dark-theme .single_message_right_info h5[style*="Email"],
+body.dark-theme .contact_socials h5[style*="Follow Us"] {
+    color: #fff !important;
+}
+
+/* Contact info text in dark mode */
+body.dark-theme .single_message_right_info p[style*="color: #797979"] {
+    color: #ccc !important;
+}
+
+/* Ensure the card background works in dark mode */
+body.dark-theme .single_message_right_info {
+    background: #2a2a2a !important;
+    border-color: rgba(22, 160, 133, 0.3) !important;
+}

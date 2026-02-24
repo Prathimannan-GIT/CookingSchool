@@ -71,6 +71,28 @@
     transform: scale(1.2) !important;
 }
 
+/* Business Details Section - Dark Mode Fixes */
+body.dark-theme .single_message_right_info h4 {
+    color: #fff !important;
+}
+
+body.dark-theme .single_message_right_info h5 {
+    color: #fff !important;
+}
+
+body.dark-theme .contact_socials .social_icons_list {
+    justify-content: center !important;
+}
+
+/* Contact Form Section - Dark Mode Fixes with specific inline style overrides */
+body.dark-theme .single_message_right_info h4[style*="Business Details"],
+body.dark-theme .single_message_right_info h5[style*="Address"],
+body.dark-theme .single_message_right_info h5[style*="Phone"],
+body.dark-theme .single_message_right_info h5[style*="Email"],
+body.dark-theme .contact_socials h5[style*="Follow Us"] {
+    color: #fff !important;
+}
+
 /* Dark mode adjustments */
 body.dark-theme .footer_logo .global-brand-text {
     color: #16A085 !important;

@@ -60,6 +60,11 @@ body.dark-theme .companion-subtitle {
     margin: 0;
 }
 
+/* Light mode: ensure companion intro text is visible */
+body:not(.dark-theme) .companion-intro p {
+    color: #333 !important;
+}
+
 .cooking-tips-section {
     background: rgba(22, 160, 133, 0.08);
     padding: 25px;
@@ -159,6 +164,11 @@ body.dark-theme .tips-list li {
     margin: 0;
 }
 
+/* Light mode: ensure featured highlight text is visible */
+body:not(.dark-theme) .featured-highlight p {
+    color: #333 !important;
+}
+
 .companion-cta {
     text-align: center;
     margin-top: auto;
@@ -196,6 +206,11 @@ body.dark-theme .tips-list li {
     font-size: 0.9rem;
     margin-top: 15px;
     margin-bottom: 0;
+}
+
+/* Light mode: ensure CTA subtext is visible */
+body:not(.dark-theme) .cta-subtext {
+    color: #666 !important;
 }
 
 /* Responsive Adjustments */
