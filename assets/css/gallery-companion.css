@@ -90,12 +90,17 @@ body.dark-theme .companion-subtitle {
 }
 
 .tips-list li {
-    color: rgba(255, 255, 255, 0.8);
+    color: #333;
     font-size: 0.95rem;
     line-height: 1.7;
-    margin-bottom: 15px;
-    position: relative;
-    text-align: center;
+    margin-bottom: 12px;
+    text-align: left;
+    display: block;
+}
+
+/* Dark mode: ensure tips list text is visible */
+body.dark-theme .tips-list li {
+    color: #fff !important;
 }
 
 .tips-list li:last-child {

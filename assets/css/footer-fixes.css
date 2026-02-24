@@ -1,0 +1,111 @@
+/* ========================================
+   FOOTER BRAND & INTERACTION FIXES
+   ======================================== */
+
+/* Footer Logo and Brand Name - Match Header Styling */
+.footer_logo.global-brand-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 25px !important;
+}
+
+.footer_logo .global-brand-logo {
+    height: 40px !important;
+    width: auto !important;
+    filter: brightness(0) invert(47%) sepia(93%) saturate(303%) hue-rotate(123deg) brightness(94%) contrast(85%) !important;
+}
+
+.footer_logo .global-brand-text {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: #16A085 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+/* Social Icons Hover Effects */
+.footer_socail a {
+    background: #16A085 !important;
+    color: white !important;
+    width: 35px !important;
+    height: 35px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    margin-right: 10px !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
+}
+
+.footer_socail a:hover {
+    background: #138f75 !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 5px 15px rgba(22, 160, 133, 0.4) !important;
+    color: white !important;
+}
+
+/* Footer Menu Links Hover Effects */
+.footer_widget ul li a {
+    color: #ccc !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 4px 0 !important;
+}
+
+.footer_widget ul li a:hover {
+    color: #16A085 !important;
+    transform: translateX(5px) !important;
+}
+
+.footer_widget ul li a i {
+    margin-right: 8px !important;
+    color: #16A085 !important;
+    transition: all 0.3s ease !important;
+}
+
+.footer_widget ul li a:hover i {
+    transform: scale(1.2) !important;
+}
+
+/* Dark mode adjustments */
+body.dark-theme .footer_logo .global-brand-text {
+    color: #16A085 !important;
+}
+
+body.dark-theme .footer_socail a {
+    background: #16A085 !important;
+}
+
+body.dark-theme .footer_socail a:hover {
+    background: #138f75 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .footer_logo.global-brand-container {
+        justify-content: center !important;
+        margin-bottom: 20px !important;
+    }
+    
+    .footer_logo .global-brand-logo {
+        height: 35px !important;
+    }
+    
+    .footer_logo .global-brand-text {
+        font-size: 20px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer_logo .global-brand-logo {
+        height: 30px !important;
+    }
+    
+    .footer_logo .global-brand-text {
+        font-size: 18px !important;
+    }
+}
